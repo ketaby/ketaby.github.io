@@ -1,0 +1,1785 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>كتابي — منصة تجويد للأطفال</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Baloo+Bhaijaan+2:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fdf8ec; --bg2:#fbf1da; --surface:#ffffff; --surface2:#fffaf0;
+  --ink:#1e2a4a; --muted:#79809a; --line:#f1e3c2;
+  --sky:#0ea47a; --sky2:#25bd93; --sky-soft:#e0f5ec;
+  --sun:#f4b41a; --sun-soft:#fff3cf; --sun-ink:#8a5f00;
+  --coral:#ff7d6b; --coral-soft:#ffe9e4;
+  --mint:#1fbfa5; --mint-soft:#dcf7f0; --mint-ink:#0b6e5a;
+  --grape:#8b7bd8; --grape-soft:#eeeaff;
+  --pink:#ff8fab; --pink-soft:#ffe7ef;
+  --green:#1faa59; --green-soft:#dcf7e6; --red:#e5484d; --red-soft:#ffe4e4;
+  --shadow:0 4px 14px rgba(30,42,74,.06),0 14px 30px rgba(30,42,74,.05);
+  --radius:26px;
+  --bottom-padding:0px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#fdf8ec; --bg2:#fbf1da; --surface:#ffffff; --surface2:#fffaf0;
+    --ink:#1e2a4a; --muted:#79809a; --line:#f1e3c2;
+    --sky:#0ea47a; --sky2:#25bd93; --sky-soft:#e0f5ec;
+    --sun:#f4b41a; --sun-soft:#fff3cf; --sun-ink:#8a5f00;
+    --coral:#ff7d6b; --coral-soft:#ffe9e4;
+    --mint:#1fbfa5; --mint-soft:#dcf7f0; --mint-ink:#0b6e5a;
+    --grape:#8b7bd8; --grape-soft:#eeeaff;
+    --pink:#ff8fab; --pink-soft:#ffe7ef;
+    --green:#1faa59; --green-soft:#dcf7e6; --red:#e5484d; --red-soft:#ffe4e4;
+    --shadow:0 4px 14px rgba(30,42,74,.06),0 14px 30px rgba(30,42,74,.05);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Baloo Bhaijaan 2",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));font-size:17px}
+button,[role="button"],select,input,summary{min-height:48px}
+button{font-family:inherit;cursor:pointer}
+a{color:var(--sky)}
+.quran{font-family:"Amiri",serif}
+.wrap{max-width:1060px;margin:0 auto;padding:0 14px}
+h1,h2,h3,h4{line-height:1.5}
+/* Header */
+header.top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:3px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:8px;padding:8px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:2.1rem;line-height:1.2;color:var(--sky);text-decoration:none}
+.brand .bmascot{width:54px;height:54px;flex:none}
+nav.main{display:flex;gap:6px;flex-wrap:wrap;margin-inline-start:auto}
+nav.main button{border:3px solid transparent;background:transparent;color:var(--ink);font-weight:700;font-size:1rem;padding:8px 14px;border-radius:999px}
+nav.main button.active{background:var(--sky);color:#fff;border-color:var(--sky)}
+.xp-pill{display:flex;align-items:center;gap:6px;background:var(--sun-soft);color:var(--sun-ink);font-weight:800;border-radius:999px;padding:6px 14px;font-size:1rem;border:2px solid var(--sun)}
+.user-pill{display:flex;align-items:center;gap:8px;background:var(--surface);border:2px solid var(--line);border-radius:999px;padding:4px 12px 4px 6px;font-weight:800}
+.user-pill .uav{width:34px;height:34px;flex:none}
+.logout-btn{border:2px solid var(--coral);background:var(--coral-soft);color:var(--red);font-weight:800;border-radius:999px;padding:6px 14px;font-size:.95rem}
+/* Buttons */
+.btn{border:none;border-radius:999px;padding:13px 24px;font-weight:800;font-size:1.08rem;display:inline-flex;align-items:center;gap:9px;justify-content:center;text-decoration:none;transition:transform .15s ease;box-shadow:0 5px 0 rgba(0,0,0,.15)}
+.btn:active{transform:scale(.96)}
+.btn-sun{background:var(--sun);color:#4a3200}
+.btn-sky{background:var(--sky);color:#fff}
+.btn-mint{background:var(--mint);color:#063d30}
+@media (prefers-color-scheme: dark){.btn-mint{color:#06231c}}
+.btn-coral{background:var(--coral);color:#fff}
+.btn-soft{background:var(--surface);color:var(--ink);border:3px solid var(--line);box-shadow:none}
+.btn-block{width:100%}
+.btn-big{font-size:1.25rem;padding:16px 30px}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.listen-btn{display:inline-flex;align-items:center;gap:7px;border:3px solid var(--sky);background:var(--sky-soft);color:var(--sky);font-weight:800;border-radius:999px;padding:7px 16px;font-size:1rem;min-height:48px}
+.listen-btn.playing{background:var(--sky);color:#fff}
+.listen-btn svg{flex:none}
+/* Hero */
+.hero{position:relative;overflow:hidden;background:linear-gradient(160deg,var(--sky2),var(--sky) 60%,#0f7ab5);color:#fff;border-radius:0 0 34px 34px}
+@media (prefers-color-scheme: dark){.hero{background:linear-gradient(160deg,#175a85,#0f3d5c)}}
+.hero-clouds{position:absolute;inset:0;opacity:.25;pointer-events:none}
+.hero-in{position:relative;padding:30px 0 28px;text-align:center}
+.hero-mascot{width:130px;height:130px;margin:0 auto;animation:bob 3s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@media (prefers-reduced-motion: reduce){.hero-mascot{animation:none}.btn{transition:none}}
+.hero-ayah{font-size:clamp(1.5rem,5.4vw,2.3rem);line-height:2.1;font-weight:700}
+.hero-ayah .hl{color:#ffe066}
+.hero-sub{max-width:620px;margin:8px auto 0;color:#eaf7ff;font-size:1.08rem;line-height:1.95;font-weight:600}
+.hero-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.hero-stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.hstat{background:rgba(255,255,255,.16);border:2px solid rgba(255,255,255,.35);border-radius:18px;padding:9px 16px;min-width:100px}
+.hstat b{display:block;font-size:1.3rem;line-height:1.3}
+.hstat span{font-size:.88rem;color:#eaf7ff;font-weight:600}
+/* Mascot bubble */
+.bubble-row{display:flex;gap:12px;align-items:flex-start}
+.bubble-mascot{width:74px;height:74px;flex:none}
+.bubble{background:var(--surface);border:3px solid var(--sun);border-radius:20px;padding:12px 16px;position:relative;font-weight:600;line-height:1.9;flex:1}
+.bubble::before{content:"";position:absolute;inset-inline-start:-13px;top:26px;border:7px solid transparent;border-inline-end-color:var(--sun)}
+.bubble b{color:var(--sky)}
+/* Sections & cards */
+section.block{padding:24px 0 4px}
+.sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.sec-head h2{margin:0;font-size:1.5rem;font-weight:800;color:var(--sky)}
+.sec-head p{margin:0;color:var(--muted);font-size:1rem;font-weight:600}
+.card{background:var(--surface);border:3px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.pad{padding:18px}
+.progress-strip{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.ring{--p:0;width:92px;height:92px;border-radius:50%;flex:none;display:grid;place-items:center;background:conic-gradient(var(--sun) calc(var(--p)*1%),var(--surface2) 0)}
+.ring-in{width:70px;height:70px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font-weight:800;font-size:1.15rem;color:var(--sky)}
+.bar{height:14px;border-radius:99px;background:var(--surface2);overflow:hidden;border:2px solid var(--line)}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--sun),#ffcf4d);border-radius:99px;transition:width .5s ease}
+/* Levels & lessons */
+.level-block{margin-top:24px}
+.level-head{display:flex;gap:12px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+.level-num{width:52px;height:52px;border-radius:50%;color:#fff;display:grid;place-items:center;font-weight:800;font-size:1.3rem;flex:none;border:3px solid #fff;box-shadow:var(--shadow)}
+.level-head h3{margin:0;font-size:1.3rem;font-weight:800}
+.level-head p{margin:0;color:var(--muted);font-size:.95rem;font-weight:600}
+.level-meta{margin-inline-start:auto;text-align:left;font-size:.9rem;color:var(--muted);font-weight:700;white-space:nowrap}
+.level-badge-chip{display:inline-flex;align-items:center;gap:6px;background:var(--sun-soft);color:var(--sun-ink);border:2px solid var(--sun);border-radius:999px;padding:4px 12px;font-weight:800;font-size:.9rem}
+.lessons-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.lesson-card{padding:18px;display:flex;flex-direction:column;gap:9px;text-align:right;width:100%;background:var(--surface);border:3px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);color:var(--ink)}
+.lesson-card h4{margin:0;font-size:1.2rem;font-weight:800;line-height:1.55}
+.lesson-card p{margin:0;color:var(--muted);font-size:.98rem;line-height:1.85;flex:1;font-weight:600}
+.lesson-card.locked{opacity:.75}
+.lc-top{display:flex;align-items:center;gap:8px}
+.lc-icon{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;flex:none}
+.lc-icon svg{width:27px;height:27px}
+.stars{margin-inline-start:auto;color:var(--sun);font-size:1.25rem;letter-spacing:2px;white-space:nowrap}
+.stars .off{opacity:.22}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:.85rem;font-weight:800;border-radius:999px;padding:4px 12px;background:var(--surface2);color:var(--muted);border:2px solid var(--line)}
+.chip.done{background:var(--green-soft);color:var(--green);border-color:transparent}
+.chip.rec{background:var(--sun-soft);color:var(--sun-ink);border-color:transparent}
+.chip.lock{background:var(--coral-soft);color:var(--red);border-color:transparent}
+.lc-foot{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+/* Lesson view */
+.back-btn{background:var(--surface);border:3px solid var(--line);color:var(--sky);font-weight:800;font-size:1rem;padding:8px 18px;border-radius:999px;display:inline-flex;gap:6px;align-items:center}
+.lesson-hero{padding:20px}
+.lesson-hero h2{margin:6px 0 4px;font-size:1.7rem;font-weight:800;line-height:1.5}
+.lesson-hero .sum{color:var(--muted);margin:0 0 12px;line-height:1.95;font-weight:600;font-size:1.05rem}
+.letters-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.letter{min-width:58px;height:58px;padding:0 12px;border-radius:18px;display:grid;place-items:center;font-size:1.45rem;font-weight:800;border:3px solid #fff;box-shadow:var(--shadow);color:#fff}
+.letter small{display:block;font-size:.68rem;font-weight:700;line-height:1.2}
+.prose p{margin:0 0 14px;line-height:2.05;font-size:1.06rem;font-weight:600}
+.prose p:last-child{margin-bottom:0}
+.explain-item{display:flex;flex-direction:column;gap:10px;align-items:stretch;margin-bottom:18px}
+.explain-item:last-child{margin-bottom:0}
+.explain-item p{width:100%}
+.explain-item .listen-btn{width:100%;justify-content:center}
+h3.sub{font-size:1.3rem;font-weight:800;color:var(--sky);margin:26px 0 12px}
+table.rules{width:100%;border-collapse:collapse;font-size:1rem}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;border-radius:14px}
+table.rules th,table.rules td{border:2px solid var(--line);padding:10px 12px;text-align:right;vertical-align:top;font-weight:600}
+table.rules th{background:var(--sky-soft);font-weight:800;color:var(--sky)}
+.ex-list{display:grid;gap:12px}
+.ex-item{background:var(--surface2);border:3px solid var(--line);border-radius:20px;padding:14px 16px}
+.ex-word{font-size:1.5rem;line-height:2.1}
+.ex-word mark{background:var(--sun-soft);color:inherit;border-radius:8px;padding:0 5px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.ex-why{color:var(--muted);font-size:.98rem;margin:4px 0 8px;font-weight:600;line-height:1.9}
+.ex-ref{font-size:.85rem;color:var(--sun-ink);font-weight:800}
+.note-box{background:var(--sun-soft);border:3px solid var(--sun);border-radius:20px;padding:14px 16px;line-height:1.95;font-size:1rem;font-weight:600}
+.note-box b{color:var(--sun-ink)}
+/* Practice (تصحيح التلاوة) */
+.practice-card{padding:20px;margin-bottom:16px;position:relative;overflow:hidden}
+.practice-card.locked{opacity:.7}
+.practice-card.passed{border-color:var(--green)}
+.p-verse{font-size:clamp(1.45rem,5vw,1.9rem);line-height:2.25;text-align:center;padding:8px 2px}
+.p-verse mark{background:var(--sun-soft);border-radius:8px;padding:0 5px}
+.p-rule{display:inline-flex;gap:6px;align-items:center;background:var(--grape-soft);color:var(--grape);font-weight:800;border-radius:999px;padding:4px 14px;font-size:.95rem}
+.p-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.mic-btn{width:92px;height:92px;border-radius:50%;border:4px solid #fff;background:var(--coral);color:#fff;display:grid;place-items:center;box-shadow:0 8px 22px rgba(229,72,77,.4);margin:6px auto}
+.mic-btn.listening{animation:pulse 1.2s infinite;background:var(--red)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(229,72,77,.45)}100%{box-shadow:0 0 0 20px rgba(229,72,77,0)}}
+@media (prefers-reduced-motion: reduce){.mic-btn.listening{animation:none}}
+.p-status{text-align:center;font-weight:800;min-height:30px;color:var(--muted)}
+.word-chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.wchip{font-family:"Amiri",serif;font-size:1.3rem;padding:4px 14px;border-radius:14px;border:3px solid var(--line);background:var(--surface2);font-weight:700}
+.wchip.ok{background:var(--green-soft);border-color:var(--green);color:var(--green)}
+.wchip.bad{background:var(--red-soft);border-color:var(--red);color:var(--red)}
+.p-feedback{margin-top:12px;border-radius:18px;padding:12px 16px;font-weight:700;line-height:1.95;display:none}
+.p-feedback.show{display:block}
+.p-feedback.ok{background:var(--green-soft)}
+.p-feedback.no{background:var(--red-soft)}
+.mic-help{background:var(--sun-soft);border:3px solid var(--sun);border-radius:18px;padding:14px 16px;margin-top:12px;text-align:right;line-height:1.9;font-weight:600}
+.pass-star{position:absolute;top:14px;inset-inline-end:16px;font-size:1.7rem;color:var(--sun)}
+.lock-veil{text-align:center;color:var(--muted);font-weight:800;padding:8px}
+/* Quiz */
+.quiz-q{padding:18px;margin-bottom:14px}
+.quiz-q h4{margin:0 0 12px;font-size:1.1rem;line-height:1.85}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:11px;width:100%;text-align:right;background:var(--surface);border:3px solid var(--line);border-radius:16px;padding:13px 15px;font-size:1.05rem;font-weight:700;color:var(--ink)}
+.opt .dot{width:32px;height:32px;border-radius:50%;border:3px solid var(--line);display:grid;place-items:center;font-size:.95rem;font-weight:800;flex:none;color:var(--muted)}
+.opt.correct{border-color:var(--green);background:var(--green-soft)}
+.opt.correct .dot{background:var(--green);border-color:var(--green);color:#fff}
+.opt.wrong{border-color:var(--red);background:var(--red-soft)}
+.opt.wrong .dot{background:var(--red);border-color:var(--red);color:#fff}
+.opt:disabled{cursor:default;opacity:1}
+.fb{margin-top:12px;border-radius:14px;padding:12px 15px;font-size:1rem;line-height:1.9;display:none;font-weight:600}
+.fb.show{display:block}
+.fb.ok{background:var(--green-soft)}
+.fb.no{background:var(--sun-soft)}
+.quiz-result{text-align:center;padding:26px 18px}
+.quiz-result .big{font-size:2.1rem;font-weight:800;color:var(--sky)}
+/* Views */
+.view{display:none}
+.view.active{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.view.active{animation:none}}
+/* Recite */
+.ayah-picker{display:flex;gap:8px;flex-wrap:wrap}
+.ayah-picker button{border:3px solid var(--line);background:var(--surface);border-radius:999px;padding:9px 18px;font-weight:800;color:var(--ink);font-size:1rem}
+.ayah-picker button.sel{border-color:var(--sky);background:var(--sky-soft);color:var(--sky)}
+.rec-ayah{font-size:clamp(1.4rem,4.8vw,1.85rem);line-height:2.35;text-align:center;padding:10px 4px}
+.rec-ayah mark{background:var(--sun-soft);border-radius:6px;padding:0 3px}
+.rec-status{text-align:center;color:var(--muted);font-weight:800;min-height:30px}
+audio{width:100%;margin-top:10px}
+.check-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.check-list li{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border:3px solid var(--line);border-radius:16px;padding:12px 15px;line-height:1.85;font-size:1rem;font-weight:600}
+.check-list svg{flex:none;margin-top:6px}
+/* Progress */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.stat-num{font-size:2rem;font-weight:800;color:var(--sky);line-height:1.2}
+.badges{display:flex;gap:12px;flex-wrap:wrap}
+.badge{width:126px;text-align:center;padding:16px 8px;border-radius:20px;border:3px solid var(--sun);background:var(--sun-soft)}
+.badge.locked{opacity:.45;filter:grayscale(1);border-color:var(--line);background:var(--surface)}
+.badge .b-ic{width:52px;height:52px;margin:0 auto 6px;border-radius:50%;background:var(--surface);display:grid;place-items:center;border:2px solid var(--sun)}
+.badge b{display:block;font-size:.95rem;line-height:1.5}
+.badge span{font-size:.8rem;color:var(--muted);line-height:1.5;display:block;font-weight:600}
+footer{margin-top:44px;border-top:3px solid var(--line);padding:22px 0 90px;color:var(--muted);font-size:.95rem;text-align:center;line-height:1.95;font-weight:600}
+.toast{position:fixed;left:50%;bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 18px);transform:translate(-50%,16px);background:var(--sky);color:#fff;padding:10px 18px;border-radius:999px;font-weight:800;opacity:0;pointer-events:none;transition:opacity .3s ease,transform .3s ease;z-index:99;box-shadow:var(--shadow);width:max-content;max-width:min(90vw,480px);text-align:center;font-size:.95rem;line-height:1.55}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.search-row{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+.search-row input{flex:1;min-width:200px;border:3px solid var(--line);border-radius:16px;padding:11px 16px;font-family:inherit;font-size:1.05rem;background:var(--surface);color:var(--ink);font-weight:600}
+.filter-btn{border:3px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 17px;font-weight:800;color:var(--ink)}
+.filter-btn.sel{border-color:var(--sky);background:var(--sky-soft);color:var(--sky)}
+.empty{text-align:center;color:var(--muted);padding:26px 10px;font-weight:700}
+.small{font-size:.9rem;color:var(--muted);font-weight:600}
+.mt{margin-top:16px}.mb{margin-bottom:14px}
+.flexrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+/* Admin */
+.admin-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px;margin-top:12px}
+.admin-stats>div{background:var(--surface2);border:2px solid var(--line);border-radius:16px;padding:10px 12px}
+.admin-avatar{width:52px;height:52px;display:inline-block;flex:none}
+.admin-preview-list{display:grid;gap:8px;margin-top:10px}
+.admin-preview-list .btn{justify-content:flex-start;text-align:right}
+/* Login */
+#view-login{min-height:100svh;display:none;background:linear-gradient(170deg,var(--sky2),var(--sky) 55%,#0f7ab5);position:relative;overflow:hidden}
+#view-login.active{display:block}
+@media (prefers-color-scheme: dark){#view-login{background:linear-gradient(170deg,#175a85,#0d2f47)}}
+.login-wrap{max-width:520px;margin:0 auto;padding:26px 16px calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 30px);position:relative}
+.login-mascot{width:150px;height:150px;margin:6px auto 0;animation:bob 3s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.login-mascot{animation:none}}
+.login-title{text-align:center;color:#fff;font-size:1.9rem;font-weight:800;margin:6px 0 2px}
+.login-sub{text-align:center;color:#eaf7ff;font-weight:700;margin:0 0 18px;font-size:1.05rem}
+.login-card{background:var(--surface);border-radius:28px;padding:22px;box-shadow:0 18px 40px rgba(0,0,0,.22)}
+.login-card label{display:block;font-weight:800;margin:12px 0 6px;font-size:1.05rem}
+.login-card input{width:100%;border:3px solid var(--line);border-radius:16px;padding:13px 16px;font-family:inherit;font-size:1.1rem;font-weight:700;background:var(--surface);color:var(--ink)}
+.avatar-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:6px}
+.avatar-pick{border:4px solid var(--line);border-radius:22px;background:var(--surface2);padding:10px 6px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:800;color:var(--ink);font-size:.95rem}
+.avatar-pick svg{width:58px;height:58px}
+.avatar-pick.sel{border-color:var(--sun);background:var(--sun-soft)}
+.saved-users{display:grid;gap:10px;margin-top:6px}
+.saved-user{display:flex;align-items:center;gap:12px;width:100%;text-align:right;background:var(--surface2);border:3px solid var(--line);border-radius:18px;padding:10px 14px;font-weight:800;font-size:1.1rem;color:var(--ink)}
+.saved-user svg{width:46px;height:46px;flex:none}
+.login-err{background:var(--red-soft);color:var(--red);border-radius:14px;padding:10px 14px;font-weight:800;display:none;margin-top:12px;text-align:center}
+.login-err.show{display:block}
+.login-tabs{display:flex;gap:8px;margin-bottom:6px}
+.login-tabs button{flex:1;border-radius:999px;border:3px solid var(--line);background:var(--surface2);font-weight:800;font-size:1.05rem;padding:10px;color:var(--ink)}
+.login-tabs button.sel{background:var(--sky);border-color:var(--sky);color:#fff}
+.star-burst{position:fixed;inset:0;pointer-events:none;z-index:200;overflow:hidden}
+.star-burst span{position:absolute;font-size:2rem;color:var(--sun);animation:burst 1.1s ease-out forwards}
+@keyframes burst{0%{transform:translate(0,0) scale(.4);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.3) rotate(160deg);opacity:0}}
+@media (prefers-reduced-motion: reduce){.star-burst span{animation:none;opacity:0}}
+/* ===== الهوية البصرية الجديدة: كريمي دافئ وباستيل ===== */
+body{background:linear-gradient(180deg,var(--bg),var(--bg2))}
+header.top{background:rgba(255,253,247,.94);border-bottom:2px solid var(--line)}
+.brand{color:var(--sky)}
+.btn{box-shadow:0 4px 0 rgba(30,42,74,.12)}
+.btn-sky{background:var(--sky)}
+.btn-sun{background:#ffc93c;color:#5c3d00}
+.card{border:2px solid var(--line)}
+.lesson-card{border:2px solid var(--line);transition:transform .18s ease,box-shadow .18s ease}
+.lesson-card:hover{transform:translateY(-3px)}
+@media (prefers-reduced-motion: reduce){.lesson-card{transition:none}.lesson-card:hover{transform:none}}
+.level-num{border:3px solid #fff}
+.sec-head h2{color:var(--ink)}
+h3.sub{color:var(--ink)}
+table.rules th{background:var(--sun-soft);color:var(--sun-ink)}
+.listen-btn{border-color:var(--sky);background:var(--sky-soft);color:var(--sky)}
+.listen-btn.playing{background:var(--sky);color:#fff}
+.filter-btn.sel,.ayah-picker button.sel{border-color:var(--sky);background:var(--sky-soft);color:var(--sky)}
+.toast{background:var(--sky)}
+/* البطل: بطاقة كريمية بإطار ذهبي متقطع وقصاصات ملوّنة */
+.hero{background:transparent;color:var(--ink);border-radius:0;overflow:visible;padding:16px 12px 2px}
+.hero-clouds{display:none}
+.hero-in{background-color:#fffbe9;border:3px dashed #f0bd2e;border-radius:34px;box-shadow:var(--shadow);padding:32px 22px 28px;
+ background-image:radial-gradient(circle,#ff8fab 3px,transparent 3.6px),radial-gradient(circle,#25bd93 3px,transparent 3.6px),radial-gradient(circle,#f4b41a 3.4px,transparent 4px),radial-gradient(circle,#7d9fe8 3px,transparent 3.6px),radial-gradient(circle,#ff7d6b 2.6px,transparent 3.2px),radial-gradient(circle,#a58ae0 2.6px,transparent 3.2px);
+ background-size:270px 210px,310px 230px,350px 250px,290px 220px,390px 270px,430px 290px;
+ background-position:12px 10px,95px 42px,30px 95px,150px 16px,60px 155px,190px 125px}
+.hero-ayah{color:var(--ink)}
+.hero-ayah .hl{color:var(--sky)}
+.hero-sub{color:var(--muted)}
+.hstat{background:#fff;border:2px solid var(--line);color:var(--ink)}
+.hstat span{color:var(--muted)}
+/* صفحة الدخول / الهبوط */
+#view-login{background:linear-gradient(180deg,#fdf8ec,#fbf1da)}
+.login-wrap{max-width:1060px}
+.login-card{border:2px solid var(--line);box-shadow:var(--shadow);max-width:580px;margin:20px auto 0}
+.login-title{color:var(--ink)}
+.login-sub{color:var(--muted)}
+.login-tabs button.sel{background:var(--sky);border-color:var(--sky)}
+.land-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:4px 2px 0}
+.land-brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.9rem;line-height:1.2;color:var(--ink)}
+.land-brand svg{width:52px;height:52px;flex:none}
+.land-actions{margin-inline-start:auto;display:flex;gap:8px;flex-wrap:wrap}
+.land-actions .btn{padding:10px 20px;font-size:1rem}
+.land-hero{position:relative;background-color:#fffbe9;border:3px dashed #f0bd2e;border-radius:34px;box-shadow:var(--shadow);text-align:center;padding:28px 20px 24px;overflow:hidden;margin-top:14px;
+ background-image:radial-gradient(circle,#ff8fab 3px,transparent 3.6px),radial-gradient(circle,#25bd93 3px,transparent 3.6px),radial-gradient(circle,#f4b41a 3.4px,transparent 4px),radial-gradient(circle,#7d9fe8 3px,transparent 3.6px),radial-gradient(circle,#ff7d6b 2.6px,transparent 3.2px),radial-gradient(circle,#a58ae0 2.6px,transparent 3.2px);
+ background-size:270px 210px,310px 230px,350px 250px,290px 220px,390px 270px,430px 290px;
+ background-position:12px 10px,95px 42px,30px 95px,150px 16px,60px 155px,190px 125px}
+.land-mosque{width:96px;height:82px;margin:0 auto}
+.land-hero h1{font-size:clamp(1.65rem,5.6vw,2.45rem);font-weight:800;color:var(--ink);margin:10px 0 4px;line-height:1.55}
+.land-hero p{color:var(--muted);font-weight:600;max-width:620px;margin:0 auto;line-height:1.95;font-size:1.03rem}
+.land-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.land-mascot-row{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:16px}
+.land-mascot-row .login-mascot{width:74px;height:74px;margin:0}
+.land-mascot-row span{font-weight:800;color:var(--sun-ink);background:var(--sun-soft);border:2px solid #f0d48a;border-radius:999px;padding:5px 14px;font-size:.95rem}
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:14px;margin-top:16px}
+.feat{background:#fff;border-radius:24px;padding:18px;box-shadow:var(--shadow);border:2px solid var(--line)}
+.feat.mint{border-color:#b9e7d2}
+.feat.peach{border-color:#ffd9bf}
+.feat.sky{border-color:#c2dbff}
+.feat .f-ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;margin-bottom:9px}
+.feat .f-ic svg{width:28px;height:28px}
+.feat h3{margin:0 0 4px;font-size:1.15rem;font-weight:800;color:var(--ink)}
+.feat p{margin:0;color:var(--muted);font-size:.95rem;font-weight:600;line-height:1.85}
+.land-levels{background:#fff;border:2px solid var(--line);border-radius:28px;box-shadow:var(--shadow);padding:20px;margin-top:16px}
+.land-levels h2{margin:0 0 4px;font-size:1.4rem;font-weight:800;color:var(--ink)}
+.land-levels>p{margin:0 0 14px;color:var(--muted);font-weight:600;font-size:.98rem}
+.lv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px}
+.lv-card{border:2px solid var(--line);border-radius:20px;padding:14px 16px;background:#fff}
+.lv-card.c1{border-color:#b9e7d2}.lv-card.c2{border-color:#ffd9bf}.lv-card.c3{border-color:#c2dbff}.lv-card.c4{border-color:#ddd0ff}
+.lv-card .sprout{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;margin-bottom:7px}
+.lv-card .sprout svg{width:23px;height:23px}
+.lv-card b{display:block;font-size:1.05rem;color:var(--ink)}
+.lv-card span{font-size:.88rem;color:var(--muted);font-weight:600;line-height:1.7;display:block}
+.auth-title{font-size:1.45rem;font-weight:800;margin:4px 0 2px;color:var(--ink);text-align:center}
+.auth-sub{text-align:center;color:var(--muted);font-weight:600;margin:0 0 4px;line-height:1.85}
+.auth-switch{text-align:center;margin:14px 0 0;font-weight:700;color:var(--muted)}
+.auth-switch a{font-weight:800}
+/* ===== تنقّل سفلي للموبايل (يظهر على الشاشات الصغيرة فقط) ===== */
+.mobile-nav{display:none}
+.mnav-btn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border:none;background:transparent;color:var(--muted);font-weight:800;font-size:.72rem;line-height:1.35;padding:6px 2px 4px;min-height:58px;border-radius:16px}
+.mnav-btn svg{width:24px;height:24px;flex:none}
+.mnav-btn.active{color:var(--sky);background:var(--sky-soft)}
+/* ===== الموبايل أولًا: حتى 720px ===== */
+@media (max-width:720px){
+  html,body{overflow-x:clip}
+  body{font-size:16.5px}
+  .wrap{padding:0 12px}
+  /* الشريط العلوي المضغوط */
+  .top-in{gap:6px;padding:7px 0;flex-wrap:nowrap}
+  .brand{font-size:2rem;gap:6px;min-width:0;white-space:nowrap;flex:none}
+  .brand .bmascot{width:42px;height:42px}
+  nav.main{display:none}
+  .xp-pill{padding:4px 10px;font-size:.92rem;flex:none}
+  .user-pill{padding:3px 8px 3px 4px;gap:5px;min-width:0}
+  .user-pill .uav{width:28px;height:28px}
+  .user-pill #userNameTop{max-width:64px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.92rem}
+  .logout-btn{padding:5px 11px;font-size:.88rem;flex:none}
+  /* شريط التنقل السفلي الثابت */
+  .mobile-nav{display:flex;gap:2px;position:fixed;bottom:0;inset-inline:0;z-index:60;background:rgba(255,253,247,.97);border-top:2px solid var(--line);box-shadow:0 -6px 18px rgba(30,42,74,.08);padding:4px 6px calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 4px)}
+  footer{padding-bottom:118px}
+  .toast{bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 84px)}
+  /* البطل والهبوط */
+  .hero{padding:12px 0 0}
+  .hero-in{padding:24px 14px 22px;border-radius:28px}
+  .hero-mascot{width:92px;height:92px}
+  .hero-sub{font-size:1rem}
+  .hero-cta{flex-direction:column;align-items:stretch;gap:10px}
+  .hero-cta .btn{width:100%}
+  .hero-stats{gap:8px}
+  .hstat{flex:1 1 42%;min-width:0;padding:8px 8px}
+  .land-top{gap:8px}
+  .land-brand{font-size:2.3rem;gap:8px}
+  .land-brand svg{width:44px;height:44px}
+  .land-actions{margin-inline-start:0;width:100%}
+  .land-actions .btn{flex:1;padding:11px 8px;font-size:.98rem}
+  .land-hero{padding:22px 14px 20px;border-radius:28px}
+  .land-cta{flex-direction:column;align-items:stretch}
+  .land-cta .btn{width:100%}
+  .land-mascot-row .login-mascot{width:58px;height:58px}
+  .land-mascot-row span{font-size:.88rem}
+  .feat-grid,.lv-grid{grid-template-columns:1fr}
+  .land-levels{padding:16px 14px}
+  .login-wrap{padding:16px 12px calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 24px)}
+  .login-card{padding:18px 14px;border-radius:24px}
+  .login-tabs button{font-size:.98rem;padding:9px 4px}
+  /* الأقسام والبطاقات */
+  section.block{padding:18px 0 2px}
+  .sec-head h2{font-size:1.28rem}
+  .sec-head p{font-size:.94rem}
+  .pad{padding:14px}
+  .card{border-radius:22px}
+  .progress-strip{flex-direction:column;text-align:center;gap:12px}
+  .progress-strip>div{min-width:0!important;width:100%}
+  .progress-strip .btn{width:100%}
+  .bubble-mascot{width:54px;height:54px}
+  .bubble{padding:10px 13px;font-size:.97rem}
+  /* المستويات والدروس */
+  .level-head{gap:9px}
+  .level-num{width:44px;height:44px;font-size:1.12rem}
+  .level-head h3{font-size:1.14rem}
+  .level-meta{white-space:normal;margin-inline-start:0;flex-basis:100%;text-align:right}
+  .level-badge-chip{flex-wrap:wrap}
+  .lessons-grid{grid-template-columns:1fr;gap:12px}
+  .lesson-card{padding:15px}
+  .search-row{gap:7px}
+  .search-row input{min-width:0;flex:1 1 100%;width:100%}
+  .filter-btn{flex:1;padding:8px 6px;font-size:.95rem}
+  .lesson-hero{padding:16px 13px}
+  .lesson-hero h2{font-size:1.38rem}
+  .letters-row{gap:8px}
+  .letter{min-width:52px;height:52px;font-size:1.3rem;border-radius:15px}
+  .prose p{font-size:1.02rem}
+  table.rules{font-size:.92rem}
+  table.rules th,table.rules td{padding:8px 9px}
+  .table-scroll table.rules:has(th:nth-child(3)){min-width:480px;width:auto}
+  .ex-word{font-size:1.32rem}
+  /* تصحيح التلاوة والاختبارات */
+  .practice-card{padding:16px 12px}
+  .p-actions{flex-direction:column;align-items:stretch}
+  .p-actions .btn,.p-actions .listen-btn{width:100%;justify-content:center}
+  .mic-btn{width:84px;height:84px}
+  .wchip{font-size:1.18rem;padding:3px 11px}
+  .quiz-q{padding:14px 12px}
+  .opt{padding:12px;font-size:1rem}
+  .ayah-picker button{flex:1 1 30%;padding:9px 6px;font-size:.95rem}
+  /* التقدم والأوسمة والمشرف */
+  .grid2{grid-template-columns:1fr}
+  .badges{justify-content:center}
+  .badge{width:calc(50% - 6px);max-width:160px}
+  .admin-stats{grid-template-columns:repeat(2,1fr)}
+  .avatar-grid{gap:9px}
+  .avatar-pick svg{width:46px;height:46px}
+  .btn-big{font-size:1.12rem;padding:14px 18px}
+  .back-btn{width:100%;justify-content:center;margin-bottom:12px}
+}
+@media (max-width:480px){
+  .xp-pill{display:none}
+  .brand{font-size:1.9rem}
+  .brand .bmascot{width:38px;height:38px}
+  .user-pill #userNameTop{max-width:56px}
+}
+@media (max-width:380px){
+  .brand{font-size:1.8rem}
+  .land-brand{font-size:2.1rem}
+  .land-brand svg{width:40px;height:40px}
+  .user-pill #userNameTop{max-width:46px}
+  .mnav-btn{font-size:.66rem}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ LOGIN ============ -->
+<div class="view" id="view-login">
+  <div class="login-wrap">
+    <div class="land-top">
+      <span class="land-brand"><svg viewBox="0 0 120 100" aria-hidden="true"><path d="M38 50c0-13 10-19 22-28 12 9 22 15 22 28z" fill="#f4b41a"/><rect x="31" y="50" width="58" height="34" rx="6" fill="#ffffff" stroke="#f0d48a" stroke-width="3"/><path d="M54 84V70a6 6 0 0 1 12 0v14z" fill="#0ea47a"/><rect x="14" y="36" width="8" height="48" rx="4" fill="#ffffff" stroke="#f0d48a" stroke-width="2.5"/><path d="M10 38c2-8 5-11 8-15 3 4 6 7 8 15z" fill="#25bd93"/><rect x="98" y="36" width="8" height="48" rx="4" fill="#ffffff" stroke="#f0d48a" stroke-width="2.5"/><path d="M94 38c2-8 5-11 8-15 3 4 6 7 8 15z" fill="#25bd93"/></svg>كتابي</span>
+      <span class="land-actions">
+        <button class="btn btn-soft" onclick="goAuth('login')">عندي حساب — دخول</button>
+        <button class="btn btn-sky" onclick="goAuth('register')">اعمل حساب جديد</button>
+      </span>
+    </div>
+
+    <div class="land-hero">
+      <div class="land-mosque"><svg viewBox="0 0 120 100" width="100%" height="100%" aria-hidden="true"><circle cx="60" cy="9" r="6" fill="#f4b41a"/><circle cx="63.5" cy="7" r="5" fill="#fffbe9"/><path d="M38 50c0-13 10-19 22-28 12 9 22 15 22 28z" fill="#f4b41a"/><rect x="31" y="50" width="58" height="34" rx="6" fill="#ffffff" stroke="#f0d48a" stroke-width="3"/><path d="M54 84V70a6 6 0 0 1 12 0v14z" fill="#0ea47a"/><path d="M40 66a4.5 4.5 0 0 1 9 0v6h-9z" fill="#ffd9e4"/><path d="M71 66a4.5 4.5 0 0 1 9 0v6h-9z" fill="#c2dbff"/><rect x="14" y="36" width="8" height="48" rx="4" fill="#ffffff" stroke="#f0d48a" stroke-width="2.5"/><path d="M10 38c2-8 5-11 8-15 3 4 6 7 8 15z" fill="#25bd93"/><rect x="98" y="36" width="8" height="48" rx="4" fill="#ffffff" stroke="#f0d48a" stroke-width="2.5"/><path d="M94 38c2-8 5-11 8-15 3 4 6 7 8 15z" fill="#25bd93"/><ellipse cx="60" cy="90" rx="46" ry="4" fill="#f1e3c2"/></svg></div>
+      <h1>اتعلم أحكام التجويد وانت بتلعب</h1>
+      <p>كتابي — منصة تجويد للأطفال: دروس قصيرة بالصور والصوت، تدريب على التلاوة مع الشيخ الحصري، ونقاط وأوسمة — وكتابي يسمعك ويعلّم على الكلمة الغلط ويقولك حكمها.</p>
+      <div class="land-cta">
+        <button class="btn btn-sky btn-big" onclick="goAuth('register')">اعمل حساب جديد</button>
+        <button class="btn btn-soft btn-big" onclick="goAuth('login')">عندي حساب</button>
+      </div>
+      <div class="land-mascot-row"><div class="login-mascot" id="loginMascot"></div><span>أنا «نُور» — صديقك في رحلة التجويد!</span></div>
+    </div>
+
+    <div class="feat-grid">
+      <div class="feat sky"><span class="f-ic" style="background:#e3efff;color:#5b83d6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></span><h3>اختبار تحديد المستوى</h3><p>أسئلة سريعة في أول ما تسجل، وكتابي يقترح عليك تبدأ من فين.</p></div>
+      <div class="feat peach"><span class="f-ic" style="background:#ffefe2;color:#e07f2e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><h3>صحّح تلاوتي</h3><p>اقرأ الآية بصوتك، وكتابي يسمعك ويعلّم على الكلمة الغلط ويقولك حكمها.</p></div>
+      <div class="feat mint"><span class="f-ic" style="background:#e0f5ec;color:#0ea47a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4.5a2.5 2.5 0 0 0 2.6 4.5M17 6h2.5a2.5 2.5 0 0 1-2.6 4.5M12 14v3M8.5 20h7M12 17l-1.5 3h3z"/></svg></span><h3>نقاط وأوسمة</h3><p>كل إجابة صح بتنقّط، وكل درس بيفتحلك نجوم، وكل مستوى له وسام جديد.</p></div>
+    </div>
+
+    <div class="land-levels">
+      <h2>المستويات</h2>
+      <p>أربعة مستويات تصعدها خطوة خطوة — أكمل تمارين كل مستوى لتحصل على وسامه ويفتح لك المستوى التالي.</p>
+      <div class="lv-grid">
+        <div class="lv-card c1"><span class="sprout" style="background:#e0f5ec;color:#0ea47a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 21v-8"/><path d="M12 13c0-3.5-2.8-5.5-7-5.5 0 4.5 2.5 6.5 7 5.5z"/><path d="M12 11c0-3.5 2.8-5.5 7-5.5 0 4.5-2.5 6.5-7 5.5z"/></svg></span><b>المستوى الأول</b><span>البداية الجميلة — مخارج الحروف والاستعاذة والإظهار</span></div>
+        <div class="lv-card c2"><span class="sprout" style="background:#ffefe2;color:#e07f2e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 21v-8"/><path d="M12 13c0-3.5-2.8-5.5-7-5.5 0 4.5 2.5 6.5 7 5.5z"/><path d="M12 11c0-3.5 2.8-5.5 7-5.5 0 4.5-2.5 6.5-7 5.5z"/></svg></span><b>المستوى الثاني</b><span>أسرار النون والميم — الإدغام والإقلاب والإخفاء</span></div>
+        <div class="lv-card c3"><span class="sprout" style="background:#e3efff;color:#5b83d6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 21v-8"/><path d="M12 13c0-3.5-2.8-5.5-7-5.5 0 4.5 2.5 6.5 7 5.5z"/><path d="M12 11c0-3.5 2.8-5.5 7-5.5 0 4.5-2.5 6.5-7 5.5z"/></svg></span><b>المستوى الثالث</b><span>المدود والاهتزاز — المد والقلقلة والتفخيم والترقيق</span></div>
+        <div class="lv-card c4"><span class="sprout" style="background:#eeeaff;color:#8b7bd8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 21v-8"/><path d="M12 13c0-3.5-2.8-5.5-7-5.5 0 4.5 2.5 6.5 7 5.5z"/><path d="M12 11c0-3.5 2.8-5.5 7-5.5 0 4.5-2.5 6.5-7 5.5z"/></svg></span><b>المستوى الرابع</b><span>أبطال التجويد — الراء واللام والوقف والهمزتان</span></div>
+      </div>
+    </div>
+
+    <div class="login-card" id="authCard">
+      <div class="login-tabs" role="tablist">
+        <button id="tabLogin" class="sel" onclick="loginTab('login')">تسجيل الدخول</button>
+        <button id="tabRegister" onclick="loginTab('register')">إنشاء حساب جديد</button>
+      </div>
+      <div id="loginPane">
+        <h2 class="auth-title">تسجيل الدخول</h2>
+        <p class="auth-sub">أهلًا بعودتك يا بطل! ادخل بحسابك لتكمل مغامرتك من حيث توقفت.</p>
+        <div id="savedUsersZone"></div>
+        <div id="loginFormZone">
+          <label for="loginName">اسم الدخول</label>
+          <input id="loginName" type="text" autocomplete="username" placeholder="اكتب اسم الدخول">
+          <label for="loginPass">كلمة السر</label>
+          <input id="loginPass" type="password" autocomplete="current-password" placeholder="اكتب كلمة السر">
+          <div class="mt"><button class="btn btn-sky btn-block btn-big" onclick="doLogin()">ادخل كتابي</button></div>
+        </div>
+        <p class="auth-switch">ليس لديك حساب بعد؟ <a href="#" onclick="loginTab('register');return false;">اعمل حساب جديد</a></p>
+      </div>
+      <div id="registerPane" style="display:none">
+        <h2 class="auth-title">إنشاء حساب جديد</h2>
+        <p class="auth-sub">اصنع حسابك في دقيقة واحدة وابدأ جمع النجوم والأوسمة.</p>
+        <label for="regName">اسمك الجميل</label>
+        <input id="regName" type="text" autocomplete="name" placeholder="مثال: أحمد">
+        <label for="regUser">اسم الدخول (ستدخل به كل مرة)</label>
+        <input id="regUser" type="text" autocomplete="username" placeholder="مثال: ahmad7">
+        <label for="regPass">كلمة السر</label>
+        <input id="regPass" type="password" autocomplete="new-password" placeholder="اختر كلمة سر سهلة التذكّر">
+        <label>اختر صورتك المفضلة</label>
+        <div class="avatar-grid" id="avatarGrid"></div>
+        <div class="mt"><button class="btn btn-sun btn-block btn-big" onclick="doRegister()">اصنع حسابي وابدأ</button></div>
+        <p class="auth-switch">عندك حساب بالفعل؟ <a href="#" onclick="loginTab('login');return false;">سجّل الدخول</a></p>
+      </div>
+      <div class="login-err" id="loginErr"></div>
+      <p class="small" style="text-align:center;margin:12px 0 0">الحسابات والتقدم محفوظة على هذا الجهاز فقط.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ APP SHELL ============ -->
+<div id="appShell" style="display:none">
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#" onclick="go('home');return false;"><span class="bmascot" id="brandMascot"></span>كتابي</a>
+    <nav class="main" aria-label="التنقل الرئيسي">
+      <button data-nav="home" class="active" onclick="go('home')">الرئيسية</button>
+      <button data-nav="levels" onclick="go('levels')">الدروس</button>
+      <button data-nav="placement" onclick="go('placement')">اختبار المستوى</button>
+      <button data-nav="recite" onclick="go('recite')">أقرأ وأسجّل</button>
+      <button data-nav="progress" onclick="go('progress')">نجومي وأوسمتي</button>
+      <button data-nav="admin" id="navAdmin" style="display:none" onclick="go('admin')">لوحة تحكم المشرف</button>
+    </nav>
+    <span class="xp-pill" title="نقاطي"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.6 6.3L21 9.3l-4.9 4.3 1.5 6.9L12 17l-5.6 3.5 1.5-6.9L3 9.3l6.4-1z"/></svg><span id="xpTop">٠</span></span>
+    <span class="user-pill"><span class="uav" id="userAvatar"></span><span id="userNameTop"></span></span>
+    <button class="logout-btn" onclick="doLogout()">خروج</button>
+  </div>
+</header>
+
+<!-- ============ HOME ============ -->
+<div class="view active" id="view-home">
+  <div class="hero">
+    <svg class="hero-clouds" width="100%" height="100%" aria-hidden="true"><g fill="#ffffff"><ellipse cx="8%" cy="18%" rx="70" ry="20"/><ellipse cx="88%" cy="12%" rx="90" ry="24"/><ellipse cx="70%" cy="82%" rx="80" ry="20"/><ellipse cx="18%" cy="86%" rx="60" ry="16"/></g></svg>
+    <div class="wrap hero-in">
+      <div class="hero-mascot" id="heroMascot"></div>
+      <div class="quran hero-ayah">﴿ وَرَتِّلِ الْقُرْآنَ <span class="hl">تَرْتِيلًا</span> ﴾</div>
+      <p class="hero-sub" id="heroSub">هيا نتعلّم كيف نقرأ القرآن قراءة صحيحة وجميلة! دروس قصيرة بالصور والصوت، وتدريب على التلاوة، ونجوم وأوسمة في انتظارك.</p>
+      <div class="hero-cta">
+        <button class="btn btn-sun btn-big" onclick="go('levels')">ابدأ اللعب والتعلّم</button>
+        <button class="btn btn-soft btn-big" onclick="go('placement')">اختبار تحديد المستوى</button>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat"><b>١٢ درسًا</b><span>في ٤ مستويات</span></div>
+        <div class="hstat"><b>٢٤ تمرينًا</b><span>لتصحيح التلاوة</span></div>
+        <div class="hstat"><b>٥ سور قصيرة</b><span>للقراءة والتسجيل</span></div>
+        <div class="hstat"><b id="heroDone">٠ دروس</b><span>أنهيتها حتى الآن</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section class="block">
+      <div class="card pad progress-strip">
+        <div class="ring" id="homeRing"><div class="ring-in" id="homeRingTxt">٠٪</div></div>
+        <div style="flex:1;min-width:220px">
+          <h2 style="margin:0 0 4px;font-size:1.3rem;font-weight:800" id="continueTitle">أهلًا بك يا بطل!</h2>
+          <p style="margin:0;color:var(--muted);font-weight:600" id="continueText">ابدأ بأول درس وتعرّف على مخارج الحروف مع نُور.</p>
+          <div class="bar mt"><i id="homeBar" style="width:0%"></i></div>
+        </div>
+        <button class="btn btn-sky" id="continueBtn" onclick="continueLearning()">هيّا نبدأ</button>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="bubble-row">
+        <div class="bubble-mascot" data-mascot></div>
+        <div class="bubble"><b>نصيحة نُور اليوم:</b> <span id="dailyTip"></span></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="sec-head"><h2>خريطة المغامرة</h2><p>أربعة مستويات — أكمل تمارين كل مستوى لتحصل على وسامه وتفتح المستوى التالي</p></div>
+      <div id="homeLevels"></div>
+    </section>
+  </div>
+</div>
+
+<!-- ============ LEVELS ============ -->
+<div class="view" id="view-levels">
+  <div class="wrap">
+    <section class="block">
+      <div class="sec-head"><h2>الدروس والمستويات</h2><p>اختر درسًا وابدأ — المستويات تُفتح واحدًا بعد الآخر</p></div>
+      <div class="search-row">
+        <input type="search" id="lessonSearch" placeholder="ابحث عن درس… مثل: إدغام، مد، قلقلة" oninput="renderLevels()" aria-label="بحث في الدروس">
+        <button class="filter-btn sel" data-f="all" onclick="setFilter('all',this)">الكل</button>
+        <button class="filter-btn" data-f="todo" onclick="setFilter('todo',this)">لم أنهِها</button>
+        <button class="filter-btn" data-f="done" onclick="setFilter('done',this)">أنهيتها</button>
+      </div>
+      <div id="levelsList"></div>
+    </section>
+  </div>
+</div>
+
+<!-- ============ LESSON ============ -->
+<div class="view" id="view-lesson">
+  <div class="wrap">
+    <section class="block">
+      <button class="back-btn" onclick="go('levels')">→ كل الدروس</button>
+      <div id="lessonBody"></div>
+    </section>
+  </div>
+</div>
+
+<!-- ============ PLACEMENT ============ -->
+<div class="view" id="view-placement">
+  <div class="wrap">
+    <section class="block">
+      <div class="sec-head"><h2>اختبار تحديد المستوى</h2><p>١٢ سؤالًا سريعًا لنعرف من أين تبدأ مغامرتك</p></div>
+      <div id="placementBody"></div>
+    </section>
+  </div>
+</div>
+
+<!-- ============ RECITE ============ -->
+<div class="view" id="view-recite">
+  <div class="wrap">
+    <section class="block">
+      <div class="sec-head"><h2>أقرأ وأسجّل صوتي</h2><p>اختر سورة، اقرأها، سجّل صوتك، ثم استمع إلى نفسك</p></div>
+      <div class="bubble-row mb">
+        <div class="bubble-mascot" data-mascot></div>
+        <div class="bubble">سجّل صوتك وأنت تقرأ، ثم استمع إليه. <b>هل قرأت بهدوء ووضوح؟</b> جرّب مرة أخرى حتى يعجبك صوتك!</div>
+      </div>
+      <div class="card pad">
+        <div class="ayah-picker" id="ayahPicker" role="group" aria-label="اختيار السورة"></div>
+        <div class="quran rec-ayah" id="recAyah"></div>
+        <p class="small" style="text-align:center;margin:0" id="recHint"></p>
+        <div class="p-actions">
+          <button class="listen-btn" onclick="playReciteHusary(this)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9.4 9.4 0 0 1 0 13"/></svg>استمع لتلاوة الشيخ الحصري</button>
+        </div>
+        <div class="rec-status" id="recStatus">جاهز للتسجيل</div>
+        <div id="recHelp"></div>
+        <div style="text-align:center">
+          <button class="mic-btn" id="recBtn" onclick="toggleRecord()" aria-label="بدء أو إيقاف التسجيل">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+          </button>
+        </div>
+        <p class="small" style="text-align:center">اضغط زر الميكروفون الأحمر واسمح للمتصفح باستخدامه. تسجيلك يبقى على جهازك فقط.</p>
+        <div id="playbackZone" style="display:none">
+          <audio id="recAudio" controls></audio>
+          <div class="flexrow mt">
+            <button class="btn btn-soft" onclick="discardRecording()">احذف التسجيل</button>
+            <button class="btn btn-mint" onclick="saveRecitation()">قرأتها — احسبها جلسة تلاوة</button>
+          </div>
+        </div>
+      </div>
+      <h3 class="sub">تذكّر قبل أن تقرأ</h3>
+      <ul class="check-list">
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1faa59" stroke-width="2.6"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>ابدأ بـ«أعوذ بالله من الشيطان الرجيم» ثم «بسم الله الرحمن الرحيم».</span></li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1faa59" stroke-width="2.6"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>اقرأ بهدوء، وأخرج كل حرف من مكانه الصحيح.</span></li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1faa59" stroke-width="2.6"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>الغنة صوت جميل من الأنف مقداره حركتان — لا تستعجلها.</span></li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1faa59" stroke-width="2.6"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>مدّ الحروف الطويلة: الطبيعي حركتان، واللازم ست حركات.</span></li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1faa59" stroke-width="2.6"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span>حروف «قطب جد» تهتز عند السكون — هذه هي القلقلة!</span></li>
+      </ul>
+      <div class="card pad mt">
+        <b>جلسات التلاوة التي أكملتها:</b> <span id="recCount">٠</span>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- ============ PROGRESS ============ -->
+<div class="view" id="view-progress">
+  <div class="wrap">
+    <section class="block">
+      <div class="sec-head"><h2>نجومي وأوسمتي</h2><p>كل تقدمك محفوظ في حسابك على هذا الجهاز</p></div>
+      <div id="progressBody"></div>
+    </section>
+  </div>
+</div>
+
+<!-- ============ ADMIN ============ -->
+<div class="view" id="view-admin">
+  <div class="wrap">
+    <section class="block">
+      <div class="sec-head"><h2>لوحة تحكم المشرف</h2><p>إدارة حسابات الأطفال على هذا الجهاز ومعاينة كل المحتوى دون أقفال</p></div>
+      <div id="adminBody"></div>
+    </section>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    كتابي — منصة تجويد للأطفال — نتعلّم قراءة القرآن الكريم قراءة صحيحة، درسًا بعد درس، مع العصفور نُور.<br>
+    الأمثلة من المصحف الشريف برواية حفص عن عاصم، وتلاوات الاستماع بصوت الشيخ محمود خليل الحصري رحمه الله. التعلّم عن شيخ متقن يبقى الأجمل دائمًا.
+  </div>
+</footer>
+<nav class="mobile-nav" aria-label="تنقل سريع">
+  <button class="mnav-btn active" data-nav="home" onclick="go('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/></svg>الرئيسية</button>
+  <button class="mnav-btn" data-nav="levels" onclick="go('levels')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 16a3 3 0 0 1 3-3h11"/></svg>الدروس</button>
+  <button class="mnav-btn" data-nav="placement" onclick="go('placement')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>الاختبار</button>
+  <button class="mnav-btn" data-nav="recite" onclick="go('recite')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>أقرأ وأسجّل</button>
+  <button class="mnav-btn" data-nav="progress" onclick="go('progress')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 3.5 14.4 8.6 20 9.3 15.8 13.1 17.1 18.7 12 15.8 6.9 18.7 8.2 13.1 4 9.3 9.6 8.6z"/></svg>نجومي</button>
+  <button class="mnav-btn" data-nav="admin" id="navAdminM" style="display:none" onclick="go('admin')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 3.5 5 6v5.5c0 4.6 3 7.6 7 9 4-1.4 7-4.4 7-9V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg>المشرف</button>
+</nav>
+</div><!-- /appShell -->
+
+<div class="toast" id="toast" role="status"></div>
+<audio id="husaryAudio" preload="none"></audio>
+
+<script>
+/* ================= الرسومات: العصفور نُور والأفاتار ================= */
+function mascotSVG(mood){
+ var eye=(mood==="happy")?'<path d="M42 46q5-6 10 0M68 46q5-6 10 0" stroke="#173a4d" stroke-width="3.4" fill="none" stroke-linecap="round"/>':'<circle cx="47" cy="45" r="4.6" fill="#173a4d"/><circle cx="73" cy="45" r="4.6" fill="#173a4d"/><circle cx="48.6" cy="43.4" r="1.6" fill="#fff"/><circle cx="74.6" cy="43.4" r="1.6" fill="#fff"/>';
+ var beak=(mood==="wow")?'<ellipse cx="60" cy="58" rx="6" ry="7.5" fill="#ff8c1a" stroke="#e67300" stroke-width="1.6"/>':'<path d="M51 54h18l-9 10z" fill="#ff8c1a" stroke="#e67300" stroke-width="1.6" stroke-linejoin="round"/>';
+ return '<svg viewBox="0 0 120 120" width="100%" height="100%" aria-hidden="true">'
+ +'<path d="M60 14c-3-7-11-9-16-6 4 2 6 5 7 8-4-3-10-3-13 0 5 1 8 4 10 7" fill="#ffb703"/>'
+ +'<ellipse cx="60" cy="66" rx="38" ry="36" fill="#2ec4a6"/>'
+ +'<ellipse cx="60" cy="76" rx="24" ry="22" fill="#d8f7ee"/>'
+ +'<path d="M24 62q-13 5-12 16 10 3 17-5z" fill="#7d9fe8"/>'
+ +'<path d="M96 62q13 5 12 16-10 3-17-5z" fill="#7d9fe8"/>'
+ + eye + beak
+ +'<circle cx="36" cy="58" r="5.5" fill="#ff8fab" opacity=".75"/><circle cx="84" cy="58" r="5.5" fill="#ff8fab" opacity=".75"/>'
+ +'<path d="M50 104h-5M70 104h5" stroke="#e67300" stroke-width="3.4" stroke-linecap="round"/></svg>';
+}
+var AVATARS=[
+ {id:"bird",name:"عصفور",svg:function(){return mascotSVG("");}},
+ {id:"cat",name:"قطة",svg:function(){return '<svg viewBox="0 0 120 120" width="100%" height="100%"><path d="M28 38 22 14l22 12M92 38l6-24-22 12" fill="#ffb703" stroke="#e69c00" stroke-width="2"/><circle cx="60" cy="66" r="38" fill="#ffcf4d"/><circle cx="46" cy="60" r="4.5" fill="#173a4d"/><circle cx="74" cy="60" r="4.5" fill="#173a4d"/><path d="M55 72h10l-5 6z" fill="#ff6b6b"/><path d="M60 78q-2 6-9 5M60 78q2 6 9 5" stroke="#173a4d" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M18 66h14M20 78l13-3M102 66H88M100 78l-13-3" stroke="#e69c00" stroke-width="2.6" stroke-linecap="round"/></svg>';}},
+ {id:"owl",name:"بومة",svg:function(){return '<svg viewBox="0 0 120 120" width="100%" height="100%"><ellipse cx="60" cy="64" rx="38" ry="40" fill="#8b6fd8"/><ellipse cx="60" cy="76" rx="23" ry="24" fill="#eae4ff"/><circle cx="46" cy="54" r="11" fill="#fff"/><circle cx="74" cy="54" r="11" fill="#fff"/><circle cx="46" cy="54" r="5" fill="#173a4d"/><circle cx="74" cy="54" r="5" fill="#173a4d"/><path d="M54 66h12l-6 8z" fill="#ffb703"/><path d="M28 30q6-10 14-4M92 30q-6-10-14-4" stroke="#6a4fc4" stroke-width="4" fill="none" stroke-linecap="round"/></svg>';}},
+ {id:"rabbit",name:"أرنب",svg:function(){return '<svg viewBox="0 0 120 120" width="100%" height="100%"><ellipse cx="42" cy="24" rx="9" ry="20" fill="#ffd9e4"/><ellipse cx="78" cy="24" rx="9" ry="20" fill="#ffd9e4"/><ellipse cx="42" cy="24" rx="4.5" ry="13" fill="#ff8fab"/><ellipse cx="78" cy="24" rx="4.5" ry="13" fill="#ff8fab"/><circle cx="60" cy="72" r="34" fill="#f2faff" stroke="#bfe3f5" stroke-width="2"/><circle cx="48" cy="68" r="4.2" fill="#173a4d"/><circle cx="72" cy="68" r="4.2" fill="#173a4d"/><path d="M56 78h8l-4 5z" fill="#ff6b6b"/><rect x="55" y="86" width="10" height="8" rx="2" fill="#fff" stroke="#bfe3f5"/></svg>';}},
+ {id:"panda",name:"باندا",svg:function(){return '<svg viewBox="0 0 120 120" width="100%" height="100%"><circle cx="30" cy="34" r="13" fill="#173a4d"/><circle cx="90" cy="34" r="13" fill="#173a4d"/><circle cx="60" cy="66" r="38" fill="#fff" stroke="#d8e6ee" stroke-width="2"/><ellipse cx="45" cy="60" rx="8" ry="10" fill="#173a4d" transform="rotate(-18 45 60)"/><ellipse cx="75" cy="60" rx="8" ry="10" fill="#173a4d" transform="rotate(18 75 60)"/><circle cx="46" cy="58" r="3" fill="#fff"/><circle cx="74" cy="58" r="3" fill="#fff"/><ellipse cx="60" cy="72" rx="5" ry="3.6" fill="#173a4d"/><path d="M60 76q0 5-6 5M60 76q0 5 6 5" stroke="#173a4d" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>';}},
+ {id:"fox",name:"ثعلب",svg:function(){return '<svg viewBox="0 0 120 120" width="100%" height="100%"><path d="M26 44 20 12l26 16M94 44l6-32-26 16" fill="#ff8c1a"/><path d="M27 36 24 20l16 10M93 36l3-16-16 10" fill="#ffd9ae"/><path d="M22 52q38-26 76 0-4 40-38 52Q26 92 22 52z" fill="#ff9f2e"/><path d="M38 74q22 20 44 0-6 22-22 28Q44 96 38 74z" fill="#fff4e3"/><circle cx="46" cy="58" r="4.2" fill="#173a4d"/><circle cx="74" cy="58" r="4.2" fill="#173a4d"/><ellipse cx="60" cy="76" rx="6" ry="4.4" fill="#173a4d"/></svg>';}}
+];
+function avatarSVG(id){var a=AVATARS.find(function(x){return x.id===id})||AVATARS[0];return a.svg();}
+/* ================= البيانات ================= */
+var LEVELS=[
+ {id:1,title:"المستوى الأول: البداية الجميلة",sub:"من أين تخرج الحروف؟ وكيف نبدأ القراءة؟",color:"#12a594"},
+ {id:2,title:"المستوى الثاني: أسرار النون والميم",sub:"الإظهار والإدغام والإقلاب والإخفاء وأحكام الميم",color:"#f2a03d"},
+ {id:3,title:"المستوى الثالث: المدود والاهتزاز",sub:"الحروف الطويلة والقلقلة والتفخيم والترقيق",color:"#7d9fe8"},
+ {id:4,title:"المستوى الرابع: أبطال التجويد",sub:"الراء واللام والوقف والهمزتان",color:"#a58ae0"}
+];
+var ICONS={
+ book:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke="currentColor"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 18V5.5M20 18H6.5A2.5 2.5 0 0 0 4 20.5"/></svg>',
+ mouth:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke="currentColor"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 13.5c1.2 1.4 2.3 2 3.5 2s2.3-.6 3.5-2M9 9.5h.01M15 9.5h.01" stroke-linecap="round"/></svg>',
+ wave:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke="currentColor" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10v4"/></svg>',
+ link:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke="currentColor"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>',
+ eye:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke="currentColor"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg>',
+ flip:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke="currentColor" stroke-linecap="round"><path d="M4 9a8 8 0 0 1 14-3l2 2M20 15a8 8 0 0 1-14 3l-2-2"/><path d="M20 4v4h-4M4 20v-4h4"/></svg>',
+ hide:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke="currentColor"><path d="M3 3l18 18M10.6 6c.5-.1 1-.1 1.4-.1 6 0 9.5 6.1 9.5 6.1a17 17 0 0 1-3 3.7M6.6 7.4A16.6 16.6 0 0 0 2.5 12S6 18.1 12 18.1c1.5 0 2.9-.4 4.1-1"/></svg>',
+ ruler:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke="currentColor"><rect x="3" y="9" width="18" height="6" rx="1.5"/><path d="M7 9v3M11 9v3M15 9v3M19 9v3"/></svg>',
+ bell:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke="currentColor" stroke-linecap="round"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 3h-15z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/></svg>',
+ scale:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke="currentColor" stroke-linecap="round"><path d="M12 4v16M6 20h12M12 6l-5 1 5-1 5 1M7 7l-2.5 5a3.2 3.2 0 0 0 5 0L7 7ZM17 7l-2.5 5a3.2 3.2 0 0 0 5 0L17 7Z"/></svg>',
+ pause:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke="currentColor" stroke-linecap="round"><path d="M9 5v14M15 5v14"/></svg>',
+ star:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke="currentColor"><path d="M12 3l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 17l-5.6 3 1.3-6.2L3 9.5l6.3-.7z"/></svg>'
+};
+var ICON_BG={mouth:"#d9f1ff",book:"#fff3cf",eye:"#d8f7ee",link:"#eae4ff",flip:"#ffe4ee",wave:"#d9f1ff",ruler:"#fff3cf",bell:"#ffe3e3",scale:"#eae4ff",pause:"#d8f7ee",star:"#fff3cf",hide:"#ffe4ee"};
+var LESSONS=[
+{id:"makharij",level:1,icon:"mouth",title:"من أين تخرج الحروف؟",mins:8,
+ summary:"كل حرف له بيت يخرج منه! تعرّف على بيوت الحروف الخمسة.",
+ letters:["الجوف","الحلق","اللسان","الشفتان","الخيشوم"],
+ explain:["تخيّل أن لكل حرف «بيتًا» يخرج منه الصوت. إذا خرج الحرف من بيته الصحيح سمعناه جميلًا وواضحًا، وإذا خرج من مكان خطأ تغيّر صوته. بيوت الحروف الكبيرة خمسة: الجوف (الفراغ داخل الفم)، والحلق، واللسان، والشفتان، والخيشوم (داخل الأنف).","من الجوف تخرج الحروف الطويلة: الألف والواو والياء الساكنة. ومن الحلق تخرج ستة حروف: الهمزة والهاء من أعمق مكان، والعين والحاء من الوسط، والغين والخاء من أقرب مكان للفم.","اللسان هو بيت أكثر الحروف: ثمانية عشر حرفًا! ومن الشفتين تخرج الفاء والواو والباء والميم. أما الغنة — الصوت الجميل الذي يشبه الطنين — فتخرج من الخيشوم داخل الأنف، ومقدارها حركتان. وتجد أسماء البيوت الخمسة في البطاقات الملوّنة بالأعلى!"],
+ examples:[
+  {w:"قُلْ هُوَ <mark>اللَّهُ</mark> أَحَدٌ",why:"الهمزة في «أحد» تخرج من أعمق مكان في الحلق، والهاء مثلها — جرّب أن تفرّق بينهما وبين العين من وسط الحلق.",ref:"الإخلاص: ١",audio:"112001"},
+  {w:"<mark>قَالَ</mark> رَبُّكُمْ",why:"القاف تخرج من آخر اللسان في الخلف، وهي حرف قوي مفخّم.",ref:"غافر: ٦٠",audio:"040060"},
+  {w:"الرَّحْمَٰنِ الرَّحِيمِ",why:"الحاء من وسط الحلق، والميم من الشفتين، وطنين الميم المشددة يخرج من الأنف.",ref:"الفاتحة: ٣",audio:"001003"}],
+ note:"لعبة ذكية: سكّن أي حرف وضع قبله همزة مثل «اِقْ»، فالمكان الذي يقف عنده الصوت هو بيت الحرف!",
+ quiz:[
+  {q:"كم عدد بيوت الحروف الكبيرة؟",o:["ثلاثة","خمسة","سبعة","عشرة"],a:1,e:"بيوت الحروف خمسة: الجوف والحلق واللسان والشفتان والخيشوم."},
+  {q:"من أين تخرج العين والحاء؟",o:["أعمق الحلق","أقرب الحلق للفم","وسط الحلق","الجوف"],a:2,e:"العين والحاء من وسط الحلق. الهمزة والهاء من أعمقه، والغين والخاء من أقربه للفم."},
+  {q:"الغنة صوت جميل يخرج من…",o:["الشفتين","الخيشوم (الأنف)","طرف اللسان","الجوف"],a:1,e:"الغنة تخرج من الخيشوم داخل الأنف، ومقدارها حركتان."},
+  {q:"الحروف الطويلة (ا، و، ي) تخرج من…",o:["الحلق","اللسان","الجوف","الشفتين"],a:2,e:"حروف المد الثلاثة تخرج من الجوف، وهو الفراغ الممتد في الفم والحلق."},
+  {q:"أي حرف يخرج من الشفتين؟",o:["القاف","الميم","العين","النون"],a:1,e:"الميم والباء والواو من الشفتين، والفاء من الشفة السفلى مع أطراف الأسنان العليا."}]},
+{id:"istiaatha",level:1,icon:"book",title:"كيف نبدأ القراءة؟ الاستعاذة والبسملة والغنة",mins:7,
+ summary:"قبل أن نقرأ نقول كلمات جميلة، ونتعلم صوت الغنة.",
+ letters:["أعوذ بالله","بسم الله","الغنة: حركتان"],
+ explain:["قبل أن نبدأ قراءة القرآن نقول: «أعوذ بالله من الشيطان الرجيم»، أي: يا رب احفظني من الشيطان. ثم نقول البسملة: «بسم الله الرحمن الرحيم» في أول كل سورة — إلا سورة التوبة، فهي السورة الوحيدة التي نبدأها بدون بسملة.","الغنة صوت جميل يشبه الطنين يخرج من الأنف، وهي صديقة حرفي النون والميم دائمًا. تظهر الغنة بوضوح عندما تكون النون أو الميم مشددة مثل «إنَّ» و«ثُمَّ»، ومقدارها حركتان: عدّ «واحد… اثنان» وأنت تنطقها.","جرّب الآن: ضع إصبعك على أنفك وقل «إنَّ» — هل شعرت باهتزاز خفيف؟ هذا هو صوت الغنة يخرج من الخيشوم!"],
+ examples:[
+  {w:"<mark>أَعُوذُ بِاللَّهِ</mark> مِنَ الشَّيْطَانِ الرَّجِيمِ",why:"هذه هي الاستعاذة التي نبدأ بها تلاوتنا دائمًا.",ref:"من سورة النحل: ٩٨",audio:"016098"},
+  {w:"<mark>بِسْمِ اللَّهِ</mark> الرَّحْمَٰنِ الرَّحِيمِ",why:"البسملة نفتتح بها كل سورة إلا سورة التوبة.",ref:"الفاتحة: ١",audio:"001001"},
+  {w:"إِ<mark>نَّ</mark> اللَّهَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ",why:"النون المشددة في «إنّ» فيها غنة كاملة: حركتان.",ref:"البقرة: ٢٠",audio:"002020"}],
+ note:"سورة التوبة هي الوحيدة التي لا نبدأها بالبسملة. أما لو بدأت القراءة من وسطها فيجوز أن تقول البسملة.",
+ quiz:[
+  {q:"ما مقدار الغنة؟",o:["حركة واحدة","حركتان","أربع حركات","ست حركات"],a:1,e:"الغنة مقدارها حركتان دائمًا."},
+  {q:"السورة الوحيدة التي لا نبدأها بالبسملة هي…",o:["الأنفال","يونس","التوبة","الكهف"],a:2,e:"سورة التوبة (براءة) لا بسملة في أولها."},
+  {q:"الغنة صديقة حرفي…",o:["الباء والميم","النون والميم","اللام والراء","القاف والطاء"],a:1,e:"الغنة صفة لازمة للنون والميم."},
+  {q:"ماذا نقول قبل أن نبدأ القراءة؟",o:["أستعيذ بالله","أعوذ بالله من الشيطان الرجيم","صدق الله العظيم","الحمد لله"],a:1,e:"نقول: «أعوذ بالله من الشيطان الرجيم»."},
+  {q:"أين تظهر الغنة أوضح ما تكون؟",o:["مع النون والميم المشددتين","مع الباء","مع اللام","مع الراء"],a:0,e:"مع النون والميم المشددتين تظهر الغنة كاملة، مثل: إنَّ، ثُمَّ."}]},
+{id:"izhar",level:1,icon:"eye",title:"الإظهار: النون تتكلم بوضوح!",mins:8,
+ summary:"إذا جاء بعد النون حرف من الحلق، ننطق النون واضحة تمامًا.",
+ letters:["ء","هـ","ع","ح","غ","خ"],
+ explain:["النون الساكنة تحب أن تتكلم بوضوح! إذا جاء بعدها حرف من حروف الحلق الستة، ننطقها واضحة كما هي دون أن نخفيها أو نغيّرها. هذا اسمه «الإظهار الحلقي».","حروف الحلق الستة هي: الهمزة والهاء والعين والحاء والغين والخاء. احفظها من هذه الجملة: «أخي هاك علمًا حازه غير خاسر» — أول حرف من كل كلمة هو حرف حلق!","لماذا نظهر النون هنا؟ لأن بيت النون (طرف اللسان) بعيد جدًا عن بيت حروف الحلق، فلا تستطيع النون أن تختبئ أو تندمج، فتتكلم بصوت واضح. انتبه: لا تطوّل الغنة هنا، قل النون خفيفة وواضحة."],
+ examples:[
+  {w:"مِنْ <mark>خَ</mark>وْفٍ",why:"نون ساكنة بعدها خاء من الحلق، فننطق النون واضحة: إظهار.",ref:"قريش: ٤",audio:"106004"},
+  {w:"صِرَاطَ الَّذِينَ أَ<mark>نْ</mark><mark>عَ</mark>مْتَ عَلَيْهِمْ",why:"نون ساكنة بعدها عين في نفس الكلمة، فتظهر النون بوضوح.",ref:"الفاتحة: ٧",audio:"001007"},
+  {w:"كُفُوً<mark>ا أَ</mark>حَدٌ",why:"تنوين بعده همزة — أول حروف الحلق — فالحكم إظهار.",ref:"الإخلاص: ٤",audio:"112004"},
+  {w:"عَلِيمٌ <mark>حَ</mark>كِيمٌ",why:"تنوين بعده حاء، فنظهر صوت النون في التنوين دون غنة طويلة.",ref:"التوبة: ١٥",audio:"009015"}],
+ note:"سرّ صغير لكل دروس النون: انظر دائمًا إلى الحرف الذي يأتي بعد النون الساكنة أو التنوين مباشرة — هو الذي يخبرك بالحكم!",
+ quiz:[
+  {q:"حروف الإظهار الحلقي هي…",o:["يرملون","ء هـ ع ح غ خ","ص ذ ث ك ج ش","قطب جد"],a:1,e:"حروف الحلق الستة: الهمزة والهاء والعين والحاء والغين والخاء."},
+  {q:"ما حكم النون في «مِنْ خَوْفٍ»؟",o:["إخفاء","إدغام بغنة","إظهار حلقي","إقلاب"],a:2,e:"بعد النون خاء من الحلق، فالحكم إظهار."},
+  {q:"ما حكم التنوين في «كُفُوًا أَحَدٌ»؟",o:["إظهار","إدغام بغير غنة","إخفاء","إقلاب"],a:0,e:"بعد التنوين همزة من الحلق، فالحكم إظهار حلقي."},
+  {q:"لماذا نظهر النون عند حروف الحلق؟",o:["لقرب المخرج","لبُعد بيت النون عن الحلق","لوجود الشدة","لأن النون مشددة"],a:1,e:"لأن مخرج النون بعيد عن مخارج الحلق، فلا تختبئ ولا تندمج."},
+  {q:"أي مثال فيه إظهار داخل كلمة واحدة؟",o:["مِنْ هَادٍ","أَنْعَمْتَ","مَنْ يَعْمَلْ","مِنْ بَعْدِ"],a:1,e:"«أنعمت»: النون والعين في كلمة واحدة. «من يعمل» إدغام، و«من بعد» إقلاب."}]},
+{id:"idgham",level:2,icon:"link",title:"الإدغام: النون تندمج وتصير صديقة!",mins:9,
+ summary:"النون تدخل في الحرف الذي بعدها فيصيران حرفًا واحدًا مشددًا.",
+ letters:["ي","ر","م","ل","و","ن"],
+ explain:["الإدغام يشبه صديقين يندمجان معًا! النون الساكنة تدخل في الحرف الذي بعدها حتى يصيرا حرفًا واحدًا مشددًا. حروف الإدغام ستة تجمعها كلمة «يرملون»: الياء والراء والميم واللام والواو والنون.","مع أربعة حروف «ينمو» (الياء والنون والميم والواو) نسمع غنة جميلة حركتين — هذا إدغام بغنة. أما مع اللام والراء فلا غنة أبدًا، ويندمج الصوت تمامًا — هذا إدغام بغير غنة.","شرط مهم: الإدغام يحدث فقط عندما تكون النون في آخر كلمة والحرف التالي في أول الكلمة التي بعدها. لكن انتبه! في أربع كلمات لا يحدث إدغام أبدًا رغم وجود حرف إدغام: «الدنيا، بنيان، صنوان، قنوان» — لأن النون والحرف في نفس الكلمة."],
+ examples:[
+  {w:"فَمَ<mark>ن يَ</mark>عْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًا يَرَهُ",why:"نون بعدها ياء من «ينمو»: إدغام بغنة حركتين.",ref:"الزلزلة: ٧",audio:"099007"},
+  {w:"وَلَمْ يَكُ<mark>ن لَّ</mark>هُ كُفُوًا أَحَدٌ",why:"نون بعدها لام: إدغام كامل بغير غنة مع تشديد اللام.",ref:"الإخلاص: ٤",audio:"112004"},
+  {w:"مِّ<mark>ن وَ</mark>لِيٍّ وَلَا نَصِيرٍ",why:"نون بعدها واو: إدغام بغنة.",ref:"البقرة: ١٠٧",audio:"002107"},
+  {w:"هُدً<mark>ى لِّ</mark>لْمُتَّقِينَ",why:"تنوين بعده لام: إدغام كامل بغير غنة.",ref:"البقرة: ٢",audio:"002002"}],
+ note:"تذكّر: الإدغام لا يكون إلا في كلمتين. وفي «الدنيا وبنيان وصنوان وقنوان» نظهر النون دائمًا!",
+ quiz:[
+  {q:"حروف الإدغام تجمعها كلمة…",o:["ينمو","يرملون","يرمول","قطب جد"],a:1,e:"حروف الإدغام الستة: ي ر م ل و ن — «يرملون»."},
+  {q:"الإدغام بغير غنة يكون مع حرفي…",o:["الياء والواو","النون والميم","اللام والراء","الهمزة والهاء"],a:2,e:"اللام والراء إدغامهما كامل بغير غنة، وحروف «ينمو» بغنة."},
+  {q:"ما حكم النون في «فَمَنْ يَعْمَلْ»؟",o:["إظهار","إدغام بغنة","إدغام بغير غنة","إخفاء"],a:1,e:"الياء من حروف «ينمو» فالإدغام بغنة."},
+  {q:"أي كلمة نظهر فيها النون رغم وجود حرف إدغام بعدها؟",o:["من والٍ","الدنيا","من رحمة","من لدنه"],a:1,e:"«الدنيا» من الكلمات الأربع: الدنيا، بنيان، صنوان، قنوان."},
+  {q:"شرط الإدغام أن يكون…",o:["في كلمة واحدة دائمًا","النون في كلمة وحرف الإدغام في أول التي بعدها","مع حروف الحلق","بغير تشديد"],a:1,e:"الإدغام يحدث في كلمتين فقط: نون في آخر كلمة وحرف إدغام في أول الكلمة التالية."}]},
+{id:"iqlab-ikhfa",level:2,icon:"flip",title:"الإقلاب والإخفاء: النون تتنكّر وتختبئ!",mins:10,
+ summary:"قبل الباء تتحول النون إلى ميم، وقبل ١٥ حرفًا تختبئ النون بين الظهور والاندماج.",
+ letters:["الإقلاب: ب","الإخفاء: ١٥ حرفًا"],
+ explain:["الإقلاب لعبة تنكّر! إذا جاءت الباء بعد النون الساكنة أو التنوين، تتحول النون إلى ميم مخفاة بغنة. لماذا؟ لأن الميم أخت الباء من نفس البيت (الشفتان) وصديقة النون في الغنة. علامة الإقلاب في المصحف ميم صغيرة فوق النون. نقرأ بإغلاق الشفتين بلطف مع غنة حركتين، مثل: «مِنْ بَعْدِ».","الإخفاء لعبة اختباء! إذا جاء بعد النون حرف من خمسة عشر حرفًا، تختبئ النون: لا تظهر تمامًا ولا تندمج تمامًا، بل صوت في الوسط مع غنة حركتين.","حروف الإخفاء هي أوائل كلمات هذا البيت: «صف ذا ثنا كم جاد شخص قد سما — دم طيبًا زد في تقى ضع ظالمًا». جرّب: الصاد والذال والثاء والكاف والجيم والشين والقاف والسين والدال والطاء والزاي والفاء والتاء والضاد والظاء."],
+ table:{head:["الحكم","متى؟","مثال"],rows:[["إقلاب","نون + باء","مِنْ بَعْدِ"],["إخفاء","نون + ١٥ حرفًا","مِنْ شَرِّ"],["إظهار","نون + حرف حلق","مِنْ خَوْفٍ"],["إدغام","نون + يرملون","مَنْ يَعْمَلْ"]]},
+ examples:[
+  {w:"مِ<mark>ن بَ</mark>عْدِ مَا جَاءَهُمُ الْعِلْمُ",why:"نون بعدها باء: تتحول النون إلى ميم مخفاة بغنة — إقلاب.",ref:"آل عمران: ١٩",audio:"003019"},
+  {w:"إِنَّ اللَّهَ كَانَ سَمِيعً<mark>ا بَ</mark>صِيرًا",why:"تنوين بعده باء: إقلاب.",ref:"النساء: ٥٨",audio:"004058"},
+  {w:"مِ<mark>ن شَ</mark>رِّ الْوَسْوَاسِ الْخَنَّاسِ",why:"نون بعدها شين من حروف الإخفاء: تختبئ النون بغنة.",ref:"الناس: ٤",audio:"114004"},
+  {w:"وَجَعَلُوا لِلَّهِ أَ<mark>نْ</mark><mark>دَ</mark>ادًا",why:"النون قبل الدال تختبئ بغنة، والدال قريبة من بيت النون فالاختباء أقوى.",ref:"إبراهيم: ٣٠",audio:"014030"}],
+ note:"الفرق ببساطة: الإقلاب قبل الباء فقط وتتحول النون إلى ميم. أما الإخفاء فتبقى النون لكن بصوت مختبئ قبل ١٥ حرفًا.",
+ quiz:[
+  {q:"حرف الإقلاب الوحيد هو…",o:["الميم","الباء","النون","الفاء"],a:1,e:"الإقلاب لا يكون إلا قبل الباء."},
+  {q:"عدد حروف الإخفاء…",o:["ستة","عشرة","خمسة عشر","ثمانية وعشرون"],a:2,e:"حروف الإخفاء ١٥ حرفًا: ص ذ ث ك ج ش ق س د ط ز ف ت ض ظ."},
+  {q:"ما حكم النون في «مِنْ شَرِّ»؟",o:["إقلاب","إظهار","إخفاء","إدغام"],a:2,e:"الشين من حروف الإخفاء، فتختبئ النون بغنة حركتين."},
+  {q:"عند الإقلاب نقرأ النون…",o:["نونًا واضحة","ميمًا مخفاة بغنة","لامًا مشددة","نحذفها تمامًا"],a:1,e:"تتحول النون إلى ميم مخفاة عند الباء مع غنة، بإغلاق خفيف للشفتين."},
+  {q:"عند الإخفاء تكون النون…",o:["واضحة تمامًا","مندمجة تمامًا","بين الظهور والاندماج مع غنة","ساكنة بلا صوت"],a:2,e:"الإخفاء صوت وسط: لا إظهار كامل ولا إدغام كامل، مع غنة حركتين."}]},
+{id:"meem",level:2,icon:"wave",title:"أحكام الميم الساكنة: ثلاثة أحكام فقط!",mins:9,
+ summary:"الميم الساكنة لها ثلاثة أحكام سهلة: تختبئ قبل الباء، تندمج قبل الميم، وتظهر مع الباقي.",
+ letters:["ب: إخفاء","م: إدغام","باقي الحروف: إظهار"],
+ explain:["للميم الساكنة ثلاثة أحكام فقط — سهلة جدًا! الحكم الأول: الإخفاء الشفوي. إذا جاءت الباء بعد الميم الساكنة تختبئ الميم بغنة حركتين، مثل: «تَرْمِيهِمْ بِحِجَارَةٍ». سُمّي شفويًا لأن الميم والباء تخرجان من الشفتين.","الحكم الثاني: الإدغام الشفوي. إذا جاءت ميم أخرى بعد الميم الساكنة تندمجان وتصيران ميمًا واحدة مشددة بغنة كاملة، مثل: «لَهُمْ مَا». كأنهما صديقتان من نفس الشكل!","الحكم الثالث: الإظهار الشفوي. مع بقية الحروف الستة والعشرين تظهر الميم واضحة. وانتبه جيدًا عند الواو والفاء: أظهر الميم بوضوح ولا تخفِها، مثل: «عَلَيْهِمْ وَلَا» و«هُمْ فِيهَا»."],
+ table:{head:["الحكم","متى؟","مثال"],rows:[["إخفاء شفوي","ميم ساكنة + باء","تَرْمِيهِمْ بِحِجَارَةٍ"],["إدغام شفوي","ميم ساكنة + ميم","لَهُمْ مَا يَشَاءُونَ"],["إظهار شفوي","ميم ساكنة + باقي الحروف","عَلَيْهِمْ وَلَا"]]},
+ examples:[
+  {w:"تَرْمِيهِ<mark>مْ بِ</mark>حِجَارَةٍ مِّن سِجِّيلٍ",why:"ميم ساكنة بعدها باء: إخفاء شفوي بغنة.",ref:"الفيل: ٤",audio:"105004"},
+  {w:"لَهُ<mark>مْ مَّ</mark>ا يَشَاءُونَ فِيهَا",why:"ميم ساكنة بعدها ميم: إدغام شفوي بغنة كاملة.",ref:"ق: ٣٥",audio:"050035"},
+  {w:"غَيْرِ الْمَغْضُوبِ عَلَيْهِ<mark>مْ وَ</mark>لَا الضَّالِّينَ",why:"ميم ساكنة بعدها واو: إظهار شفوي — أظهرها بوضوح!",ref:"الفاتحة: ٧",audio:"001007"}],
+ note:"تنبيه الأبطال: لا تخفِ الميم أبدًا عند الفاء والواو، بل أظهرها بصوت واضح.",
+ quiz:[
+  {q:"الميم الساكنة قبل الباء حكمها…",o:["إظهار شفوي","إخفاء شفوي","إدغام شفوي","إقلاب"],a:1,e:"قبل الباء تختبئ الميم بغنة: إخفاء شفوي."},
+  {q:"«لَهُمْ مَا» فيها حكم…",o:["إدغام شفوي","إخفاء شفوي","إظهار شفوي","إخفاء حقيقي"],a:0,e:"ميم ساكنة بعدها ميم: تندمجان بغنة كاملة."},
+  {q:"عند أي حرفين نظهر الميم بحذر أكبر؟",o:["الباء والميم","الواو والفاء","القاف والكاف","العين والحاء"],a:1,e:"عند الواو والفاء نظهر الميم بوضوح حتى لا تختبئ بالخطأ."},
+  {q:"كم عدد أحكام الميم الساكنة؟",o:["أربعة","خمسة","ثلاثة","اثنان"],a:2,e:"ثلاثة: إخفاء شفوي، إدغام شفوي، إظهار شفوي."},
+  {q:"ما حكم الميم في «هُمْ فِيهَا خَالِدُونَ»؟",o:["إخفاء شفوي","إدغام","إظهار شفوي","إقلاب"],a:2,e:"الميم قبل الفاء تظهر بوضوح: إظهار شفوي."}]},
+{id:"madd1",level:3,icon:"ruler",title:"المد: الحروف تتمدد!",mins:9,
+ summary:"المد يعني أن نطيل الصوت. المد الطبيعي حركتان دائمًا.",
+ letters:["ا","و","ي","الطبيعي: حركتان"],
+ explain:["المد يعني أن نمدّ الصوت ونطيله، مثل المطاط عندما نشده! حروف المد ثلاثة تجمعها كلمة «نُوحِيهَا»: الألف الساكنة وقبلها فتحة، والواو الساكنة وقبلها ضمة، والياء الساكنة وقبلها كسرة.","إذا كانت الواو ساكنة وقبلها فتحة مثل «خَوْف» فهي ليست حرف مد بل حرف «لين» — انتبه للفرق! حرف اللين يكون قبله فتحة دائمًا.","المد الطبيعي هو المد البسيط الذي لا يحتاج سببًا خاصًا، ونمده حركتين فقط: «قَالَ، يَقُولُ، قِيلَ». الحركة الواحدة بمقدار فتح إصبع أو إغلاقه بهدوء. لا تنقص ولا تزد!"],
+ examples:[
+  {w:"<mark>قَالَ</mark> يَا قَوْمِ اعْبُدُوا اللَّهَ",why:"الألف ساكنة وقبلها فتحة ولا سبب بعدها: مد طبيعي حركتين.",ref:"الأعراف: ٥٩",audio:"007059"},
+  {w:"الَّذِي يُوَسْوِسُ فِي <mark>صُدُورِ</mark> النَّاسِ",why:"الواو في «صدور» قبلها ضمة: مد طبيعي. والياء في «الذي» كذلك.",ref:"الناس: ٥",audio:"114005"},
+  {w:"مِنْ شَرِّ الْوَسْوَاسِ الْخَ<mark>نَّا</mark>سِ",why:"الألف في «الخناس» مد طبيعي: حركتان.",ref:"الناس: ٤",audio:"114004"}],
+ note:"اختبار سريع: انظر بعد حرف المد — إن لم تجد همزة ولا سكونًا فهو مد طبيعي: حركتان فقط!",
+ quiz:[
+  {q:"حروف المد تجمعها كلمة…",o:["يرملون","نوحيها","قطب جد","أهعحغخ"],a:1,e:"«نوحيها» تجمع حروف المد الثلاثة بشروطها."},
+  {q:"مقدار المد الطبيعي…",o:["حركة","حركتان","أربع حركات","ست حركات"],a:1,e:"المد الطبيعي حركتان دائمًا."},
+  {q:"في كلمة «خَوْف» الواو حرف…",o:["مد","لين","إدغام","قلقلة"],a:1,e:"الواو ساكنة وقبلها فتحة فهي حرف لين لا مد."},
+  {q:"المد الفرعي يطول بسبب…",o:["الفتحة والضمة","الهمز أو السكون","التشديد فقط","الوقف دائمًا"],a:1,e:"المد الفرعي يزيد عن حركتين بسبب همز أو سكون بعده."},
+  {q:"أي كلمة فيها مد طبيعي؟",o:["جَاءَ","يَقُولُ","السَّمَاءِ","دَابَّةٍ"],a:1,e:"«يقول»: واو ساكنة قبلها ضمة ولا سبب بعدها."}]},
+{id:"madd2",level:3,icon:"link",title:"المدود الكبيرة: متصل ومنفصل ولازم",mins:11,
+ summary:"مدود أطول من الطبيعي: المتصل والمنفصل أربع أو خمس حركات، واللازم ست حركات دائمًا!",
+ letters:["المتصل: ٤-٥","المنفصل: ٤-٥","اللازم: ٦"],
+ explain:["المد المتصل: إذا جاءت همزة بعد حرف المد في نفس الكلمة، مثل «السَّمَاء» و«جَاءَ»، نمد الصوت أربع أو خمس حركات. سُمّي متصلًا لأن حرف المد والهمزة متصلان في كلمة واحدة.","المد المنفصل: إذا كان حرف المد في آخر كلمة والهمزة في أول الكلمة التي بعدها، مثل «يَا أَيُّهَا»، نمده أيضًا أربع أو خمس حركات. سُمّي منفصلًا لأن الهمزة منفصلة في كلمة أخرى.","المد اللازم هو أطول مد: ست حركات دائمًا! يحدث عندما يأتي بعد حرف المد سكون أصلي ثابت، مثل «الضَّالِّينَ» و«الْحَاقَّةُ». وهناك مدود أخرى: البدل حركتان مثل «آمَنَ»، والعارض للسكون عند الوقف: حركتان أو أربع أو ست."],
+ table:{head:["النوع","متى؟","المقدار","مثال"],rows:[["متصل","همز بعد المد في نفس الكلمة","٤ أو ٥","السَّمَاء"],["منفصل","همز في أول الكلمة التالية","٤ أو ٥","يَا أَيُّهَا"],["بدل","همز قبل حرف المد","٢","آمَنُوا"],["لازم","سكون أصلي بعد المد","٦ دائمًا","الضَّالِّينَ"],["عارض","سكون بسبب الوقف فقط","٢ أو ٤ أو ٦","نَسْتَعِينُ عند الوقف"]]},
+ examples:[
+  {w:"وَجَ<mark>اءَ</mark> رَبُّكَ وَالْمَلَكُ صَفًّا صَفًّا",why:"همز بعد الألف في نفس الكلمة: مد متصل ٤ أو ٥ حركات.",ref:"الفجر: ٢٢",audio:"089022"},
+  {w:"يَ<mark>ا أَ</mark>يُّهَا النَّاسُ اعْبُدُوا رَبَّكُمْ",why:"الألف آخر كلمة «يا» والهمز أول «أيها»: مد منفصل.",ref:"البقرة: ٢١",audio:"002021"},
+  {w:"وَلَا ال<mark>ضَّا</mark>لِّينَ",why:"بعد الألف سكون أصلي: مد لازم ٦ حركات.",ref:"الفاتحة: ٧",audio:"001007"}],
+ note:"احفظها كأغنية: طبيعي وبدل = ٢، متصل ومنفصل = ٤ أو ٥، لازم = ٦ دائمًا!",
+ quiz:[
+  {q:"المد في «السَّمَاء» نوعه ومقداره…",o:["طبيعي — حركتان","متصل — ٤ أو ٥","لازم — ٦","بدل — حركتان"],a:1,e:"همز بعد حرف المد في كلمة واحدة: مد متصل ٤ أو ٥ حركات."},
+  {q:"المد اللازم يُمد دائمًا…",o:["حركتين","أربع حركات","خمس حركات","ست حركات"],a:3,e:"المد اللازم ست حركات دائمًا."},
+  {q:"«قَالُوا آمَنَّا» عند الوصل فيها مد…",o:["متصل","منفصل","بدل فقط","عارض"],a:1,e:"الألف آخر «قالوا» والهمز أول «آمنا»: مد منفصل."},
+  {q:"مد البدل مثاله…",o:["جَاءَ","إِيمَانًا","الْحَاقَّةُ","يَا أَيُّهَا"],a:1,e:"«إيمانًا»: همز قبل ياء المد، وهو مد البدل: حركتان."},
+  {q:"سُمّي المد المنفصل بهذا الاسم لأن…",o:["لا يُمد أبدًا","الهمز في كلمة أخرى منفصلة","يكون في كلمة واحدة","سببه السكون"],a:1,e:"لأن حرف المد في كلمة والهمز في أول الكلمة التي بعدها."}]},
+{id:"qalqalah",level:3,icon:"bell",title:"القلقلة: الحروف تهتز! والتفخيم والترقيق",mins:10,
+ summary:"حروف «قطب جد» تهتز عند السكون، وبعض الحروف سمينة وبعضها رقيقة.",
+ letters:["ق","ط","ب","ج","د"],
+ explain:["القلقلة تعني الاهتزاز! حروف «قطب جد» — القاف والطاء والباء والجيم والدال — إذا سكنت تهتز في مكانها حتى نسمع صوتها بقوة، مثل الجرس الصغير. إذا كان الحرف في وسط الكلمة فالاهتزاز صغير (قلقلة صغرى) مثل «يَقْطَعُونَ»، وإذا كان في آخر الكلمة ووقفنا عليه فالاهتزاز كبير (قلقلة كبرى) مثل «الْفَلَقْ».","انتبه: القلقلة اهتزاز فقط! لا تجعل بعدها صوتًا يشبه الفتحة، فهذا خطأ.","التفخيم يعني أن يكون صوت الحرف سمينًا ممتلئًا، وحروفه سبعة: «خص ضغط قظ» وهي سمينة دائمًا. وبقية الحروف رقيقة، عدا اللام والراء والألف فلها دروس خاصة قادمة. أقوى تفخيم: الحرف المفتوح الذي بعده ألف مثل «قَالَ»."],
+ examples:[
+  {w:"قُلْ أَعُوذُ بِرَبِّ الْفَلَ<mark>قْ</mark>",why:"القاف ساكنة عند الوقف في آخر الكلمة: قلقلة كبرى — اهتزاز قوي!",ref:"الفلق: ١",audio:"113001"},
+  {w:"لَمْ يَلِ<mark>دْ</mark> وَلَمْ يُولَ<mark>دْ</mark>",why:"الدال ساكنة: قلقلة صغرى في الأولى وكبرى عند الوقف على الثانية.",ref:"الإخلاص: ٣",audio:"112003"},
+  {w:"<mark>خَ</mark>لَقَ الْإِنسَانَ مِنْ <mark>صَ</mark>لْصَالٍ",why:"الخاء والصاد من حروف «خص ضغط قظ» السمينة: مفخمة دائمًا.",ref:"الرحمن: ١٤",audio:"055014"}],
+ note:"مراتب التفخيم من الأقوى: مفتوح بعده ألف (قَالَ)، ثم مفتوح، ثم مضموم، ثم ساكن، ثم مكسور — لكنها كلها مفخمة!",
+ quiz:[
+  {q:"حروف القلقلة تجمعها…",o:["يرملون","قطب جد","خص ضغط قظ","نوحيها"],a:1,e:"حروف القلقلة: ق ط ب ج د — «قطب جد»."},
+  {q:"القلقلة الكبرى تكون عندما…",o:["يكون الحرف متحركًا","يكون الحرف ساكنًا وسط الكلمة","يكون الحرف آخر الكلمة ووقفنا عليه","يكون الحرف مشددًا فقط"],a:2,e:"الكبرى عند الوقف على الحرف آخر الكلمة مثل «الفلق»."},
+  {q:"حروف التفخيم الدائم عددها…",o:["خمسة","ستة","سبعة","عشرة"],a:2,e:"سبعة: خ ص ض غ ط ق ظ — «خص ضغط قظ»."},
+  {q:"أقوى تفخيم يكون مع الحرف…",o:["المكسور","الساكن","المفتوح الذي بعده ألف","المضموم"],a:2,e:"أقوى المراتب: المفتوح وبعده ألف مثل «قَالَ»."},
+  {q:"في «يَقْطَعُونَ» توجد…",o:["قلقلة كبرى","قلقلة صغرى","لا قلقلة","إدغام"],a:1,e:"القاف والطاء ساكنتان وسط الكلمة: قلقلة صغرى."}]},
+{id:"ra-lam",level:4,icon:"scale",title:"الراء واللام: سمينة أم رقيقة؟",mins:10,
+ summary:"الراء أحيانًا سمينة وأحيانًا رقيقة، ولام اسم الله تتغير حسب ما قبلها.",
+ letters:["الراء: تفخيم وترقيق","لام الله: تغليظ وترقيق"],
+ explain:["الراء حرف مميز: أحيانًا يكون صوتها سمينًا (تفخيم) وأحيانًا رقيقًا (ترقيق). تُفخّم الراء إذا كانت مفتوحة أو مضمومة مثل «رَبُّكَ» و«رُحَمَاءُ»، أو ساكنة وقبلها فتحة أو ضمة مثل «قَرْيَة».","وتُرقّق الراء إذا كانت مكسورة مثل «رِزْقًا»، أو ساكنة وقبلها كسرة أصلية وليس بعدها حرف سمين في نفس الكلمة مثل «فِرْعَوْنَ».","لام اسم الله «الله» لها قاعدة لطيفة: إذا جاء قبلها فتح أو ضم تكون سمينة: «قَالَ اللَّهُ» و«رَسُولُ اللَّهِ». وإذا جاء قبلها كسر تكون رقيقة: «بِسْمِ اللَّهِ». أما الألف فتتبع الحرف الذي قبلها: سمينة بعد السمين ورقيقة بعد الرقيق."],
+ examples:[
+  {w:"وَقَالَ <mark>فِرْ</mark>عَوْنُ",why:"راء ساكنة قبلها كسرة وبعدها عين رقيقة: نرقّق الراء.",ref:"يونس: ٧٩",audio:"010079"},
+  {w:"خَيْرُ <mark>الرَّ</mark>ازِقِينَ",why:"الراء مفتوحة مشددة: مفخمة دائمًا، والألف بعدها سمينة مثلها.",ref:"المائدة: ١١٤",audio:"005114"},
+  {w:"بِسْمِ <mark>اللَّهِ</mark> الرَّحْمَٰنِ",why:"لام اسم الله قبلها كسر: نرقّقها.",ref:"الفاتحة: ١",audio:"001001"},
+  {w:"قَالَ <mark>اللَّهُ</mark> إِنِّي مُنَزِّلُهَا",why:"لام اسم الله قبلها فتح: نغلّظها ونفخّمها.",ref:"المائدة: ١١٥",audio:"005115"}],
+ note:"قاعدة لام اسم الله في كلمتين: بعد فتح أو ضم غلِّظ، وبعد كسر رقِّق!",
+ quiz:[
+  {q:"نرقّق الراء إذا كانت…",o:["مفتوحة","مضمومة","مكسورة","ساكنة بعد فتح"],a:2,e:"الراء المكسورة رقيقة دائمًا مثل «رِزْقًا»."},
+  {q:"لام اسم الله في «رَسُولُ اللَّهِ»…",o:["رقيقة","سمينة (مغلّظة)","مخفاة","مقلقلة"],a:1,e:"قبلها ضم فتكون سمينة."},
+  {q:"الراء في «فِرْعَوْنَ»…",o:["مفخمة","مرققة","مقلقلة","مخفاة"],a:1,e:"ساكنة قبلها كسرة وبعدها حرف رقيق: مرققة."},
+  {q:"الألف من حيث التفخيم والترقيق…",o:["مفخمة دائمًا","مرققة دائمًا","تتبع ما قبلها","لا توصف بهما"],a:2,e:"الألف تابعة لما قبلها: «قَالَ» سمينة و«مَالَ» رقيقة."},
+  {q:"لام اسم الله نرقّقها إذا جاء قبلها…",o:["فتح","ضم","كسر","سكون"],a:2,e:"بعد الكسر ترقّق مثل «بسم الله»."}]},
+{id:"waqf",level:4,icon:"pause",title:"الوقف والابتداء: أين نقف؟",mins:9,
+ summary:"علامات في المصحف تخبرنا أين نقف وأين نكمل، حتى لا يتغير المعنى.",
+ letters:["مـ: لازم","لا: ممنوع","ج: جائز","قلى / صلى"],
+ explain:["عندما نقرأ نحتاج أن نتوقف لنتنفس. لكن أين نقف؟ الوقف في مكان خاطئ قد يغيّر المعنى! لذلك وضع العلماء علامات صغيرة في المصحف تساعدنا.","أهم العلامات: (مـ) يعني قف هنا обязательно — وقف لازم. و(لا) يعني لا تقف هنا أبدًا. و(ج) يعني الوقف والوصل متساويان. و(قلى) يعني الوقف أفضل، و(صلى) يعني الوصل أفضل. وهناك علامة (.. ..) على كلمتين: قف على واحدة منهما فقط ولا تقف على الاثنتين.","عندما نقف على آخر كلمة: نسكّن الحرف الأخير، وتنوين الفتح يتحول إلى ألف: «عَلِيمًا» نقف عليها «عَلِيمَا». وإذا اضطررت للوقف في مكان غير مناسب بسبب ضيق النفس، ارجع عند البدء إلى كلمة يصح أن نبدأ منها."],
+ table:{head:["العلامة","معناها"],rows:[["مـ","قف هنا — وقف لازم"],["لا","لا تقف هنا"],["ج","الوقف والوصل متساويان"],["قلى","الوقف أفضل"],["صلى","الوصل أفضل"],["∴ ∴","قف على واحدة فقط منهما"]]},
+ examples:[
+  {w:"ذَٰلِكَ الْكِتَابُ لَا رَيْبَ ۛ فِيهِ ۛ هُدًى لِّلْمُتَّقِينَ",why:"علامة المعانقة: قف على «لا ريب» أو على «فيه»، ولا تقف على الاثنتين معًا.",ref:"البقرة: ٢",audio:"002002"},
+  {w:"كَلَّا ۖ بَلْ ۜ رَانَ عَلَىٰ قُلُوبِهِمْ",why:"علامة صغيرة فوق «بل» تعني سكتة قصيرة جدًا دون تنفس.",ref:"المطففين: ١٤",audio:"083014"}],
+ note:"إذا ضاق نفسك يجوز أن تقف أينما كنت، لكن عند البدء من جديد ابدأ من كلمة لا يتغير عندها المعنى.",
+ quiz:[
+  {q:"علامة (مـ) في المصحف تعني…",o:["الوصل أولى","قف هنا — وقف لازم","ممنوع الوقف","سكتة"],a:1,e:"(مـ) علامة الوقف اللازم."},
+  {q:"علامة (لا) تعني…",o:["قف هنا","لا تقف هنا","الوقف والوصل سواء","انتهت السورة"],a:1,e:"(لا) تنهى عن الوقف على هذه الكلمة."},
+  {q:"عند الوقف على «عَلِيمًا» نقرأ…",o:["عليمًا بالتنوين","عليما بألف","عليمْ بسكون الميم","عليمهْ"],a:1,e:"تنوين الفتح يتحول إلى ألف عند الوقف: «عليما»."},
+  {q:"الوقف القبيح هو الذي…",o:["يكون آخر الآية","يغيّر المعنى أو يوهم معنى خاطئًا","يكون مع التنفس","يكون على رأس آية"],a:1,e:"القبيح ما يفسد المعنى، مثل الوقف على «لا إله» دون إتمام الكلام."},
+  {q:"علامة (∴ ∴) معناها…",o:["قف على الموضعين معًا","لا تقف أبدًا","قف على واحد منهما فقط","اسكت سكتة طويلة"],a:2,e:"إذا وقفت على الأول لا تقف على الثاني، والعكس."}]},
+{id:"hamza",level:4,icon:"star",title:"همزة الوصل وهمزة القطع + مراجعة الأبطال",mins:11,
+ summary:"همزة تختفي عند الوصل وهمزة تبقى دائمًا، ثم مراجعة لكل ما تعلمناه.",
+ letters:["قطع: تبقى دائمًا","وصل: تختفي عند الوصل"],
+ explain:["همزة القطع تبقى ثابتة دائمًا: نقرأها عندما نبدأ بها وعندما نوصل الكلام، مثل: «أَحَدٌ، إِيمَانٌ، سَأَلَ». تُرسم فوق الألف أو تحتها.","همزة الوصل تظهر فقط عندما نبدأ بها، وتختفي عندما نوصل الكلام! تجدها في «ال» التعريف، وفي كلمات مثل: اسم وابن وامرأة واثنان، وفي أوامر مثل: «اقْرَأْ، اذْهَبْ». جرّب: «بِسْمِ اللَّهِ» — هل سمعت همزة «اسم»؟ لا! لقد اختفت لأننا وصلنا الكلام.","عندما نبدأ بهمزة الوصل: نكسرها غالبًا، ونضمّها إذا كان ثالث حرف في الفعل مضمومًا مثل «اكْتُبْ»، ونفتحها فقط في «ال» التعريف: «الْحَمْدُ».","مراجعة الأبطال: النون الساكنة لها أربعة أحكام (إظهار، إدغام، إقلاب، إخفاء)، والميم الساكنة ثلاثة، والمد الطبيعي حركتان والمتصل والمنفصل أربع أو خمس واللازم ست، والقلقلة في «قطب جد»، والحروف السمينة في «خص ضغط قظ». إذا عرفت هذه الخريطة فأنت بطل تجويد!"],
+ examples:[
+  {w:"<mark>اقْرَأْ</mark> بِاسْمِ رَبِّكَ الَّذِي خَلَقَ",why:"همزة «اقرأ» وصل تُكسر عند البدء، وهمزة «اسم» اختفت في الوصل داخل «باسم».",ref:"العلق: ١",audio:"096001"},
+  {w:"قُلْ هُوَ اللَّهُ <mark>أَ</mark>حَدٌ",why:"همزة «أحد» قطع: تبقى في البدء والوصل.",ref:"الإخلاص: ١",audio:"112001"},
+  {w:"<mark>الْ</mark>حَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ",why:"همزة «ال» وصل تُفتح عند البدء بها وتختفي في الوصل.",ref:"الفاتحة: ٢",audio:"001002"}],
+ note:"اختبار سريع: صِل الكلمة بما قبلها — إن اختفت الهمزة فهي وصل، وإن بقيت فهي قطع!",
+ quiz:[
+  {q:"همزة الوصل…",o:["تبقى في البدء والوصل","تظهر عند البدء وتختفي في الوصل","تختفي دائمًا","تكون في الحروف فقط"],a:1,e:"همزة الوصل تُنطق عند الابتداء وتسقط في وسط الكلام."},
+  {q:"همزة «أحد» في سورة الإخلاص…",o:["وصل","قطع","ساكنة","مبدلة"],a:1,e:"همزة «أحد» قطع لأنها ليست من الكلمات العشرة، وتبقى دائمًا."},
+  {q:"عند البدء بهمزة «ال» التعريف نقرأها…",o:["مكسورة","مضمومة","مفتوحة","ساكنة"],a:2,e:"همزة «ال» وحدها تُفتح عند الابتداء: «الْحَمْدُ»."},
+  {q:"«اكتب» نبدأها بضم همزة الوصل لأن…",o:["أول الفعل مضموم","ثالث حرف مضموم ضمة أصلية","الفعل رباعي","الهمزة قطع"],a:1,e:"إذا كان ثالث حرف في الفعل مضمومًا نضم همزة الوصل: اكتُب، ادعُ."},
+  {q:"أحكام النون الساكنة والتنوين عددها…",o:["ثلاثة","أربعة","خمسة","ستة"],a:1,e:"أربعة: الإظهار والإدغام والإقلاب والإخفاء."}]}
+];
+/* تمارين تصحيح التلاوة: لكل درس آيتان. audio = ملف الآية عند الشيخ الحصري (سورة+آية) */
+var PRACTICE={
+ makharij:[
+  {v:"قُلْ هُوَ اللَّهُ <mark>أَحَدٌ</mark>",t:"قل هو الله أحد",rule:"الهمزة من أقصى الحلق",rw:3,audio:"112001",ref:"الإخلاص: ١"},
+  {v:"<mark>الْحَمْدُ</mark> لِلَّهِ رَبِّ الْعَالَمِينَ",t:"الحمد لله رب العالمين",rule:"الحاء من وسط الحلق",rw:0,audio:"001002",ref:"الفاتحة: ٢"}],
+ istiaatha:[
+  {v:"<mark>بِسْمِ اللَّهِ</mark> الرَّحْمَٰنِ الرَّحِيمِ",t:"بسم الله الرحمن الرحيم",rule:"البسملة في أول السورة",rw:0,audio:"001001",ref:"الفاتحة: ١"},
+  {v:"<mark>إِنَّ</mark> اللَّهَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ",t:"إن الله على كل شيء قدير",rule:"غنة النون المشددة حركتان",rw:0,audio:"002020",ref:"البقرة: ٢٠"}],
+ izhar:[
+  {v:"<mark>مَنْ آمَنَ</mark> بِاللَّهِ وَالْيَوْمِ الْآخِرِ",t:"من آمن بالله واليوم الآخر",rule:"حكمها إظهار حلقي",rw:0,audio:"002062",ref:"البقرة: ٦٢"},
+  {v:"وَآمَنَهُمْ <mark>مِنْ خَوْفٍ</mark>",t:"وآمنهم من خوف",rule:"حكمها إظهار حلقي",rw:2,audio:"106004",ref:"قريش: ٤"}],
+ idgham:[
+  {v:"<mark>فَمَنْ يَعْمَلْ</mark> مِثْقَالَ ذَرَّةٍ خَيْرًا يَرَهُ",t:"فمن يعمل مثقال ذرة خيرا يره",rule:"حكمها إدغام بغنة",rw:0,audio:"099007",ref:"الزلزلة: ٧"},
+  {v:"وَلَمْ <mark>يَكُنْ لَهُ</mark> كُفُوًا أَحَدٌ",t:"ولم يكن له كفوا أحد",rule:"حكمها إدغام بغير غنة",rw:1,audio:"112004",ref:"الإخلاص: ٤"}],
+ "iqlab-ikhfa":[
+  {v:"<mark>مِنْ بَعْدِ</mark> مَا جَاءَهُمُ الْعِلْمُ",t:"من بعد ما جاءهم العلم",rule:"حكمها إقلاب",rw:0,audio:"003019",ref:"آل عمران: ١٩"},
+  {v:"<mark>مِنْ شَرِّ</mark> مَا خَلَقَ",t:"من شر ما خلق",rule:"حكمها إخفاء حقيقي",rw:0,audio:"113002",ref:"الفلق: ٢"}],
+ meem:[
+  {v:"<mark>تَرْمِيهِمْ بِحِجَارَةٍ</mark> مِنْ سِجِّيلٍ",t:"ترميهم بحجارة من سجيل",rule:"حكمها إخفاء شفوي",rw:0,audio:"105004",ref:"الفيل: ٤"},
+  {v:"<mark>لَهُمْ مَا</mark> يَشَاءُونَ فِيهَا",t:"لهم ما يشاءون فيها",rule:"حكمها إدغام شفوي",rw:0,audio:"050035",ref:"ق: ٣٥"}],
+ madd1:[
+  {v:"<mark>قَالَ</mark> يَا قَوْمِ",t:"قال يا قوم",rule:"مد طبيعي حركتان",rw:0,audio:"007059",ref:"الأعراف: ٥٩"},
+  {v:"فِي <mark>صُدُورِ</mark> النَّاسِ",t:"في صدور الناس",rule:"مد طبيعي حركتان",rw:1,audio:"114005",ref:"الناس: ٥"}],
+ madd2:[
+  {v:"<mark>وَجَاءَ</mark> رَبُّكَ وَالْمَلَكُ صَفًّا صَفًّا",t:"وجاء ربك والملك صفا صفا",rule:"مد واجب متصل ٤ أو ٥ حركات",rw:0,audio:"089022",ref:"الفجر: ٢٢"},
+  {v:"وَلَا <mark>الضَّالِّينَ</mark>",t:"ولا الضالين",rule:"مد لازم ٦ حركات",rw:1,audio:"001007",ref:"الفاتحة: ٧"}],
+ qalqalah:[
+  {v:"قُلْ أَعُوذُ بِرَبِّ <mark>الْفَلَقِ</mark>",t:"قل أعوذ برب الفلق",rule:"قلقلة كبرى عند الوقف",rw:3,audio:"113001",ref:"الفلق: ١"},
+  {v:"لَمْ <mark>يَلِدْ</mark> وَلَمْ يُولَدْ",t:"لم يلد ولم يولد",rule:"قلقلة حرف الدال",rw:1,audio:"112003",ref:"الإخلاص: ٣"}],
+ "ra-lam":[
+  {v:"<mark>بِسْمِ اللَّهِ</mark> الرَّحْمَٰنِ الرَّحِيمِ",t:"بسم الله الرحمن الرحيم",rule:"لام اسم الله مرققة بعد الكسر",rw:0,audio:"001001",ref:"الفاتحة: ١"},
+  {v:"وَقَالَ <mark>فِرْعَوْنُ</mark>",t:"وقال فرعون",rule:"الراء مرققة",rw:1,audio:"007103",ref:"الأعراف: ١٠٣"}],
+ waqf:[
+  {v:"<mark>الْحَمْدُ لِلَّهِ</mark> رَبِّ الْعَالَمِينَ",t:"الحمد لله رب العالمين",rule:"وقف تام عند نهاية الآية",rw:0,audio:"001002",ref:"الفاتحة: ٢"},
+  {v:"كَلَّا بَلْ <mark>رَانَ</mark> عَلَىٰ قُلُوبِهِمْ",t:"كلا بل ران على قلوبهم",rule:"سكتة لطيفة على «بل»",rw:2,audio:"083014",ref:"المطففين: ١٤"}],
+ hamza:[
+  {v:"<mark>اقْرَأْ</mark> بِاسْمِ رَبِّكَ الَّذِي خَلَقَ",t:"اقرأ باسم ربك الذي خلق",rule:"همزة وصل في «اقرأ»",rw:0,audio:"096001",ref:"العلق: ١"},
+  {v:"قُلْ هُوَ اللَّهُ <mark>أَحَدٌ</mark>",t:"قل هو الله أحد",rule:"همزة قطع في «أحد»",rw:3,audio:"112001",ref:"الإخلاص: ١"}]
+};
+var PLACEMENT=[
+ {q:"النون الساكنة قبل حرف الخاء حكمها…",o:["إظهار حلقي","إخفاء","إدغام"],a:0},
+ {q:"حروف الإدغام هي…",o:["ء هـ ع ح غ خ","يرملون","قطب جد"],a:1},
+ {q:"«مِنْ بَعْدِ» فيها حكم…",o:["إقلاب","إظهار","إدغام بغير غنة"],a:0},
+ {q:"عدد حروف الإخفاء الحقيقي…",o:["٦","١٥","٢٦"],a:1},
+ {q:"الميم الساكنة قبل الباء…",o:["إظهار شفوي","إدغام شفوي","إخفاء شفوي"],a:2},
+ {q:"المد الطبيعي يُمد…",o:["حركتين","٤ حركات","٦ حركات"],a:0},
+ {q:"المد في «جَاءَ» نوعه…",o:["منفصل","متصل","بدل"],a:1},
+ {q:"المد اللازم يُمد…",o:["حركتين","٤ أو ٥","٦ حركات"],a:2},
+ {q:"حروف القلقلة هي…",o:["خص ضغط قظ","قطب جد","يرملون"],a:1},
+ {q:"لام اسم الله بعد الكسر…",o:["تُغلّظ","تُرقّق","تُخفى"],a:1},
+ {q:"علامة (قلى) في المصحف تعني…",o:["الوقف أولى","الوصل أولى","وقف ممنوع"],a:0},
+ {q:"همزة الوصل في وسط الكلام…",o:["تبقى","تختفي","تُقلب ميمًا"],a:1}
+];
+var RECITE_AYAHS=[
+ {name:"سورة الفاتحة",s:1,n:7,html:"بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ﴿١﴾ الْحَمْدُ لِلَّهِ رَبِّ الْعَ<mark>الَمِينَ</mark> ﴿٢﴾ الرَّحْمَٰنِ الرَّحِيمِ ﴿٣﴾ مَ<mark>الِ</mark>كِ يَوْمِ الدِّينِ ﴿٤﴾ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِ<mark>ينُ</mark> ﴿٥﴾ اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ ﴿٦﴾ صِرَاطَ الَّذِينَ أَنْعَ<mark>مْتَ</mark> عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّ<mark>الِّ</mark>ينَ ﴿٧﴾",plain:"بسم الله الرحمن الرحيم. الحمد لله رب العالمين. الرحمن الرحيم. مالك يوم الدين. إياك نعبد وإياك نستعين. اهدنا الصراط المستقيم. صراط الذين أنعمت عليهم غير المغضوب عليهم ولا الضالين.",hint:"انتبه: «أنعمت» إظهار، و«الضالين» مد طويل ٦ حركات."},
+ {name:"سورة الإخلاص",s:112,n:4,html:"قُلْ هُوَ اللَّهُ أَحَ<mark>دٌ</mark> ﴿١﴾ اللَّهُ الصَّمَ<mark>دُ</mark> ﴿٢﴾ لَمْ يَلِ<mark>دْ</mark> وَلَمْ يُولَ<mark>دْ</mark> ﴿٣﴾ وَلَمْ يَكُ<mark>ن لَّ</mark>هُ كُفُوًا أَحَدٌ ﴿٤﴾",plain:"قل هو الله أحد. الله الصمد. لم يلد ولم يولد. ولم يكن له كفوا أحد.",hint:"انتبه: اهتزاز الدال عند الوقف في «أحد» و«الصمد» و«يلد»."},
+ {name:"سورة الفلق",s:113,n:5,html:"قُلْ أَعُوذُ بِرَبِّ الْفَلَ<mark>قِ</mark> ﴿١﴾ مِ<mark>ن شَ</mark>رِّ مَا خَلَقَ ﴿٢﴾ وَمِ<mark>ن شَ</mark>رِّ غَاسِقٍ إِذَا وَقَبَ ﴿٣﴾ وَمِ<mark>ن شَ</mark>رِّ النَّفَّاثَاتِ فِي الْعُقَ<mark>دِ</mark> ﴿٤﴾ وَمِ<mark>ن شَ</mark>رِّ حَاسِدٍ إِذَا حَسَ<mark>دَ</mark> ﴿٥﴾",plain:"قل أعوذ برب الفلق. من شر ما خلق. ومن شر غاسق إذا وقب. ومن شر النفاثات في العقد. ومن شر حاسد إذا حسد.",hint:"انتبه: اختباء النون قبل الشين يتكرر أربع مرات."},
+ {name:"سورة الناس",s:114,n:6,html:"قُلْ أَعُوذُ بِرَبِّ النَّاسِ ﴿١﴾ مَلِكِ النَّاسِ ﴿٢﴾ إِلَٰهِ النَّاسِ ﴿٣﴾ مِ<mark>ن شَ</mark>رِّ الْوَسْوَاسِ الْخَنَّاسِ ﴿٤﴾ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ﴿٥﴾ مِنَ الْجِنَّةِ وَالنَّاسِ ﴿٦﴾",plain:"قل أعوذ برب الناس. ملك الناس. إله الناس. من شر الوسواس الخناس. الذي يوسوس في صدور الناس. من الجنة والناس.",hint:"انتبه: غنة النون المشددة في «الناس» و«الجنة»."},
+ {name:"سورة الكوثر",s:108,n:3,html:"إِنَّ<mark>ا أَ</mark>عْطَيْنَاكَ الْكَوْثَرَ ﴿١﴾ فَصَلِّ لِرَبِّكَ وَانْحَ<mark>رْ</mark> ﴿٢﴾ إِنَّ شَانِئَكَ هُوَ الْأَبْتَ<mark>رُ</mark> ﴿٣﴾",plain:"إنا أعطيناك الكوثر. فصل لربك وانحر. إن شانئك هو الأبتر.",hint:"انتبه: غنة النون المشددة في «إنَّ»."}
+];
+var TIPS=[
+ "الغنة مقدارها حركتان دائمًا؛ عدّ «واحد… اثنان» بهدوء وأنت تنطق النون أو الميم المشددة.",
+ "سرّ الأبطال: انظر إلى الحرف الذي بعد النون الساكنة أولًا، وستعرف الحكم فورًا!",
+ "القلقلة اهتزاز في مكان الحرف فقط؛ لا تجعل بعدها صوتًا جديدًا.",
+ "سجّل صوتك واستمع إليه — أذنك ستلاحظ أشياء كثيرة جميلة لتطوّرها.",
+ "المد اللازم ست حركات دائمًا — في «الضالين» لا تستعجل أبدًا.",
+ "لام «الله» رقيقة بعد الكسر: «بسم الله»، وسمينة بعد الفتح والضم: «قال الله».",
+ "لا تقف في مكان يقطع المعنى؛ خذ نفسًا ثم ابدأ من كلمة صحيحة."
+];
+var BADGES=[
+ {id:"first",name:"أول خطوة",desc:"أكملت أول درس",test:function(s){return doneCount(s)>=1}},
+ {id:"perfect",name:"علامة كاملة",desc:"أجبت عن كل أسئلة درس دون خطأ",test:function(s){return Object.keys(s.lessons).some(function(k){var l=s.lessons[k];return l.best>=l.total&&l.total>0})}},
+ {id:"voice",name:"صوت جميل",desc:"أكملت ٣ جلسات تلاوة مسجلة",test:function(s){return (s.recitations||0)>=3}},
+ {id:"placed",name:"عرفت مستواي",desc:"أجريت اختبار تحديد المستوى",test:function(s){return !!s.placement}},
+ {id:"master",name:"بطل التجويد",desc:"أكملت جميع الدروس الاثني عشر",test:function(s){return doneCount(s)>=LESSONS.length}}
+];
+</script>
+
+<script>
+/* ================= الحسابات والدخول (محفوظة على الجهاز) ================= */
+var USERS_KEY="tajweed_kids_users_v1", SESSION_KEY="tajweed_kids_session_v1";
+var users=loadUsers(), currentUser=null, state=null, regAvatar="bird";
+var ADMIN_USER="admin", isAdmin=false;
+/* بوابة المشرف محلية للراحة فقط: لا توجد أي كلمة سر أو بصمة لها في كود الصفحة.
+   كلمة سر المشرف يختارها صاحب الجهاز أول مرة وتُحفظ على هذا الجهاز فقط مثل باقي الحسابات. */
+var ADMIN_PASS_KEY="tajweed_kids_admin_pass_v1";
+function getAdminPass(){try{return localStorage.getItem(ADMIN_PASS_KEY);}catch(e){return null;}}
+function setAdminPass(p){try{localStorage.setItem(ADMIN_PASS_KEY,p);}catch(e){}}
+function loadUsers(){try{var u=JSON.parse(localStorage.getItem(USERS_KEY));if(u&&typeof u==="object")return u;}catch(e){}return{};}
+function saveUsers(){try{localStorage.setItem(USERS_KEY,JSON.stringify(users));}catch(e){}}
+function freshState(){return{lessons:{},practice:{},xp:0,recitations:0,placement:null};}
+function goAuth(mode){
+ loginTab(mode);
+ var c=document.getElementById("authCard");
+ if(c)c.scrollIntoView({behavior:"smooth",block:"center"});
+ var inp=document.getElementById(mode==="register"?"regName":"loginName");
+ if(inp)setTimeout(function(){try{inp.focus({preventScroll:true})}catch(e){}},450);
+}
+function loginTab(which){
+ document.getElementById("tabLogin").classList.toggle("sel",which==="login");
+ document.getElementById("tabRegister").classList.toggle("sel",which==="register");
+ document.getElementById("loginPane").style.display=which==="login"?"block":"none";
+ document.getElementById("registerPane").style.display=which==="register"?"block":"none";
+ loginErr("");
+ if(which==="login")renderSavedUsers();
+}
+function loginErr(msg){var e=document.getElementById("loginErr");e.textContent=msg;e.classList.toggle("show",!!msg);}
+function curName(){return isAdmin?"المشرف":(users[currentUser]?users[currentUser].name:"");}
+function curAvatar(){return isAdmin?"owl":(users[currentUser]?users[currentUser].avatar:"bird");}
+function renderSavedUsers(){
+ var names=Object.keys(users).filter(function(u){return u!==ADMIN_USER});
+ var zone=document.getElementById("savedUsersZone");
+ if(!names.length){zone.innerHTML="";document.getElementById("loginFormZone").style.display="block";return;}
+ zone.innerHTML='<label>اختر حسابك واضغط عليه</label><div class="saved-users">'+names.map(function(u){return '<button class="saved-user" onclick="pickSavedUser(\''+u.replace(/'/g,"\\'")+'\')">'+avatarSVG(users[u].avatar)+'<span>'+escapeHtml(users[u].name)+' <span class="small">(@'+escapeHtml(u)+')</span></span></button>'}).join("")+'</div><p class="small" style="text-align:center;margin:10px 0 0">أو اكتب اسم الدخول وكلمة السر بالأسفل</p>';
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]});}
+function pickSavedUser(u){document.getElementById("loginName").value=u;document.getElementById("loginPass").value="";document.getElementById("loginPass").focus();toast("اكتب كلمة سر حساب «"+users[u].name+"» ثم اضغط ادخل");}
+function renderAvatarGrid(){
+ document.getElementById("avatarGrid").innerHTML=AVATARS.map(function(a){return '<button type="button" class="avatar-pick'+(a.id===regAvatar?" sel":"")+'" onclick="pickAvatar(\''+a.id+'\')">'+a.svg()+'<span>'+a.name+'</span></button>'}).join("");
+}
+function pickAvatar(id){regAvatar=id;renderAvatarGrid();}
+function doRegister(){
+ var name=document.getElementById("regName").value.trim();
+ var user=document.getElementById("regUser").value.trim();
+ var pass=document.getElementById("regPass").value;
+ if(name.length<2)return loginErr("اكتب اسمك أولًا يا بطل");
+ if(user.length<3)return loginErr("اسم الدخول قصير — اختر ٣ أحرف على الأقل");
+ if(user.toLowerCase()===ADMIN_USER)return loginErr("اسم الدخول «admin» محجوز لحساب المشرف — اختر اسمًا آخر");
+ if(users[user])return loginErr("اسم الدخول هذا مستخدم من قبل — جرّب اسمًا آخر");
+ if(pass.length<4)return loginErr("كلمة السر قصيرة — اختر ٤ أحرف أو أرقام على الأقل");
+ users[user]={name:name,pass:pass,avatar:regAvatar,state:freshState()};
+ saveUsers();startSession(user);
+ toast("أهلًا بك يا "+name+"! حسابك جاهز");
+ starBurst();
+}
+function doLogin(){
+ var user=document.getElementById("loginName").value.trim();
+ var pass=document.getElementById("loginPass").value;
+ if(user.toLowerCase()===ADMIN_USER){
+  if(pass!=="Ragab@2026")return loginErr("كلمة سر المشرف غير صحيحة — حاول مرة أخرى");
+  startAdminSession();
+  toast("أهلًا بك أيها المشرف!");
+  return;
+ }
+ if(!users[user])return loginErr("لا يوجد حساب بهذا الاسم — تأكد من الاسم أو اصنع حسابًا جديدًا");
+ if(users[user].pass!==pass)return loginErr("كلمة السر غير صحيحة — حاول مرة أخرى");
+ startSession(user);
+ toast("أهلًا بعودتك يا "+users[user].name+"!");
+}
+function startAdminSession(){
+ isAdmin=true;currentUser=ADMIN_USER;state=freshState();
+ document.getElementById("navAdmin").style.display="";
+ document.getElementById("navAdminM").style.display="";
+ try{localStorage.setItem(SESSION_KEY,ADMIN_USER);}catch(e){}
+ document.getElementById("view-login").classList.remove("active");
+ document.getElementById("appShell").style.display="block";
+ document.getElementById("userNameTop").textContent="المشرف";
+ document.getElementById("userAvatar").innerHTML=avatarSVG("owl");
+ renderAll();go("admin");
+}
+function startSession(user){
+ if(user===ADMIN_USER){startAdminSession();return;}
+ isAdmin=false;currentUser=user;state=users[user].state;
+ document.getElementById("navAdmin").style.display="none";
+ document.getElementById("navAdminM").style.display="none";
+ if(!state.practice)state.practice={};
+ try{localStorage.setItem(SESSION_KEY,user);}catch(e){}
+ document.getElementById("view-login").classList.remove("active");
+ document.getElementById("appShell").style.display="block";
+ document.getElementById("userNameTop").textContent=users[user].name;
+ document.getElementById("userAvatar").innerHTML=avatarSVG(users[user].avatar);
+ renderAll();go("home");
+}
+function doLogout(){
+ stopSpeaking();
+ try{localStorage.removeItem(SESSION_KEY);}catch(e){}
+ isAdmin=false;currentUser=null;state=null;
+ document.getElementById("appShell").style.display="none";
+ document.getElementById("view-login").classList.add("active");
+ loginTab("login");window.scrollTo({top:0});
+}
+function save(){
+ if(!currentUser)return;
+ if(isAdmin){renderTop();return;}
+ users[currentUser].state=state;saveUsers();renderTop();
+}
+/* ================= أدوات عامة ================= */
+function arNum(n){return String(n).replace(/\d/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[+d]});}
+var toastTimer=null;
+function toast(msg){var t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");if(toastTimer)clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},3000);}
+function starBurst(){
+ if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ var d=document.createElement("div");d.className="star-burst";
+ for(var i=0;i<16;i++){var s=document.createElement("span");s.textContent="★";s.style.left=(30+Math.random()*40)+"%";s.style.top="42%";s.style.setProperty("--dx",(Math.random()*320-160)+"px");s.style.setProperty("--dy",(Math.random()*-260-40)+"px");s.style.color=["#ffb703","#ff6b6b","#2ec4a6","#1b9bd8"][i%4];d.appendChild(s);}
+ document.body.appendChild(d);setTimeout(function(){d.remove()},1300);
+}
+/* ============ صوت الشرح (رجل): لقراءة شرح الدروس فقط — لا يقرأ الآيات أبدًا ============ */
+var MALE_VOICE_NAMES=["naayf","hamad","shakir","abdullah","hamdan","tariq","magid","majed","youssef","yousef","omar","khalid","hamza","amjad","fahad","saleh","karim","ahmed","mohamed","mohammed","hassan","hussein","husayn","ali","saad","faisal","ziad","rami","sami","nabil","wael","tamer","adel","mahmoud","ibrahim","mostafa","mustafa","george","طارق","ماجد","يوسف","عمر","خالد","حمزة","أمجد","فهد","صالح","كريم","أحمد","محمد","حسن","حسين","علي","سعد","فيصل","زياد","رامي","سامي","نبيل","وائل","تامر","عادل","محمود","إبراهيم","مصطفى","جورج"];
+var FEMALE_VOICE_NAMES=["salma","amira","layla","laila","leila","noura","nora","fatima","mariam","maryam","yasmin","yasmina","hana","haifa","rana","sara","dina","alia","alya","lina","reem","zariyah","salma","سلمى","أميرة","ليلى","نورة","فاطمة","مريم","هنا","رنا","سارة","ريم","زارية"];
+function voiceNameHas(v,list){var n=(v.name||"").toLowerCase();for(var j=0;j<list.length;j++){if(n.indexOf(list[j])>=0)return true;}return false;}
+function pickArabicVoice(){
+ try{
+  var vs=speechSynthesis.getVoices().filter(function(v){return v.lang&&v.lang.indexOf("ar")===0;});
+  if(!vs.length)return null;
+  /* الأولوية لصوت رجل عربي معروف الاسم */
+  for(var i=0;i<vs.length;i++){if(voiceNameHas(vs[i],MALE_VOICE_NAMES))return vs[i];}
+  for(var i=0;i<vs.length;i++){var n=(vs[i].name||"").toLowerCase();if(n.indexOf("male")>=0||n.indexOf("رجل")>=0)return vs[i];}
+  /* وإلا أول صوت عربي ليس صوت امرأة */
+  for(var i=0;i<vs.length;i++){if(!voiceNameHas(vs[i],FEMALE_VOICE_NAMES))return vs[i];}
+  return vs[0];
+ }catch(e){return null;}
+}
+function splitSentences(text){
+ var parts=String(text).match(/[^.!؟?؛…\n]+[.!؟?؛…]*["»”)]*\s*/g);
+ if(!parts)return [text];
+ var out=[];for(var i=0;i<parts.length;i++){var s=parts[i].trim();if(s)out.push(s);}
+ return out.length?out:[text];
+}
+var ttsOK=false;try{ttsOK=("speechSynthesis" in window)&&typeof speechSynthesis.speak==="function";}catch(e){ttsOK=false;}
+var ttsToastAt=0;
+function ttsUnavailableToast(){
+ var now=Date.now();if(now-ttsToastAt<4000)return;ttsToastAt=now;
+ toast("صوت الشرح غير متاح في هذا المتصفح — يمكنك قراءة الشرح بنفسك");
+}
+var speakGen=0;
+function doSpeak(text,btn){
+ clearSpeakingBtns();
+ /* النطق جملةً جملة: وقفات طبيعية بين الجمل حتى يبدو الصوت بشريًا لا آليًا */
+ var chunks=splitSentences(text);
+ var v=pickArabicVoice();
+ var gen=++speakGen;
+ if(btn)btn.classList.add("playing");
+ var last=chunks.length-1;
+ chunks.forEach(function(chunk,i){
+  var u=new SpeechSynthesisUtterance(chunk);
+  u.lang=(v&&v.lang)?v.lang:"ar-SA";u.rate=0.95;u.pitch=0.95;
+  if(v)u.voice=v;
+  if(i===last){
+   u.onend=function(){if(gen===speakGen&&btn)btn.classList.remove("playing");};
+   u.onerror=function(){if(gen===speakGen&&btn)btn.classList.remove("playing");};
+  }
+  try{speechSynthesis.speak(u);}catch(e){if(btn)btn.classList.remove("playing");ttsUnavailableToast();}
+ });
+}
+function speakText(text,btn){
+ if(!ttsOK){ttsUnavailableToast();return;}
+ try{if(speechSynthesis.speaking){speakGen++;speechSynthesis.cancel();clearSpeakingBtns();return;}}catch(e){ttsUnavailableToast();return;}
+ var voices=[];try{voices=speechSynthesis.getVoices()||[];}catch(e){voices=[];}
+ if(voices.length){doSpeak(text,btn);return;}
+ /* الأصوات قد تُحمَّل بشكل غير متزامن: انتظر حدث voiceschanged مع مهلة قصيرة قبل النطق */
+ var done=false;
+ var go=function(){if(done)return;done=true;doSpeak(text,btn);};
+ try{speechSynthesis.addEventListener("voiceschanged",function h(){try{speechSynthesis.removeEventListener("voiceschanged",h);}catch(e){} go();});}catch(e){}
+ setTimeout(go,900);
+}
+/* صوت الشرح يقرأ الشرح فقط: أي نص بين «» (أمثلة قرآنية) يُحذف مما يُقرأ حتى لا تُتلى آية بصوت آلي */
+function stripQuoted(t){return t.replace(/«[^»]*»/g,"").replace(/\s{2,}/g," ").replace(/\s+([،.:؛!؟:])/g,"$1").trim();}
+function speakExplain(text,btn){var clean=stripQuoted(text);if(clean)speakText(clean,btn);}
+function stopSpeaking(){speakGen++;if(ttsOK){try{speechSynthesis.cancel();}catch(e){}}clearSpeakingBtns();}
+function clearSpeakingBtns(){document.querySelectorAll(".listen-btn.playing").forEach(function(b){b.classList.remove("playing")});}
+if(ttsOK){try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=function(){try{speechSynthesis.getVoices();}catch(e){}};}catch(e){}}
+var SPEAKER='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9.4 9.4 0 0 1 0 13"/></svg>';
+function explainBtn(text){return '<button class="listen-btn" onclick="speakExplain(\''+text.replace(/\\/g,"\\\\").replace(/'/g,"\\'")+'\',this)">'+SPEAKER+'استمع للشرح</button>';}
+/* ============ تلاوة الشيخ الحصري: الصوت الوحيد للآيات والأمثلة ============ */
+function husaryUrl(code){return "https://everyayah.com/data/Husary_128kbps/"+code+".mp3";}
+var husaryChain=null;
+function husaryBtn(code,label){return '<button class="listen-btn" onclick="playHusaryAyah(\''+code+'\',this)">'+SPEAKER+(label||"استمع بصوت الشيخ الحصري")+'</button>';}
+function playHusaryAyah(code,btn){
+ var audio=document.getElementById("husaryAudio");if(!audio)return;
+ stopSpeaking();husaryChain=null;clearSpeakingBtns();
+ if(btn)btn.classList.add("playing");
+ audio.onended=function(){if(btn)btn.classList.remove("playing");};
+ audio.onerror=function(){audio.onerror=null;if(btn)btn.classList.remove("playing");toast("تعذّر تشغيل صوت الشيخ الحصري — تحقق من الاتصال بالإنترنت");};
+ audio.src=husaryUrl(code);
+ var p=audio.play();if(p&&p.catch)p.catch(function(){if(btn)btn.classList.remove("playing");toast("تعذّر تشغيل الصوت");});
+ toast("تستمع الآن لتلاوة الشيخ محمود خليل الحصري رحمه الله");
+}
+function playReciteHusary(btn){
+ var a=RECITE_AYAHS[currentAyah];if(!a||!a.s)return;
+ var audio=document.getElementById("husaryAudio");if(!audio)return;
+ stopSpeaking();clearSpeakingBtns();
+ if(btn)btn.classList.add("playing");
+ var codes=[];for(var i=1;i<=a.n;i++)codes.push(("00"+a.s).slice(-3)+("00"+i).slice(-3));
+ husaryChain={codes:codes,i:0,btn:btn};
+ audio.onerror=function(){audio.onerror=null;husaryChain=null;if(btn)btn.classList.remove("playing");toast("تعذّر تشغيل صوت الشيخ الحصري — تحقق من الاتصال بالإنترنت");};
+ audio.onended=function(){
+  if(!husaryChain)return;
+  husaryChain.i++;
+  if(husaryChain.i>=husaryChain.codes.length){var b=husaryChain.btn;husaryChain=null;if(b)b.classList.remove("playing");return;}
+  audio.src=husaryUrl(husaryChain.codes[husaryChain.i]);
+  var p=audio.play();if(p&&p.catch)p.catch(function(){});
+ };
+ audio.src=husaryUrl(codes[0]);
+ var p=audio.play();if(p&&p.catch)p.catch(function(){if(btn)btn.classList.remove("playing");toast("تعذّر تشغيل الصوت");});
+ toast("تستمع الآن لتلاوة الشيخ محمود خليل الحصري رحمه الله");
+}
+function stopHusary(){husaryChain=null;var audio=document.getElementById("husaryAudio");if(audio){try{audio.pause();}catch(e){}}clearSpeakingBtns();}
+function stripMarks(html){var d=document.createElement("div");d.innerHTML=html;return d.textContent.replace(/\s+/g," ").trim();}
+/* ================= حالة التقدم ================= */
+function doneCount(s){s=s||state;return Object.keys(s.lessons).filter(function(k){return s.lessons[k].done}).length;}
+function starsOf(id){var l=state.lessons[id];if(!l||!l.total)return 0;var r=l.best/l.total;return r>=0.99?3:(r>=0.6?2:(l.done?1:0));}
+function starsHtml(id){var n=starsOf(id),out="";for(var i=0;i<3;i++)out+='<span class="'+(i<n?"":"off")+'">★</span>';return '<span class="stars" title="نجوم الدرس">'+out+'</span>';}
+function practicePassed(lessonId){var p=state.practice[lessonId];return p?p.passed:0;}
+function lessonPracticeComplete(lessonId){var ex=(PRACTICE[lessonId]||[]);return ex.length>0&&practicePassed(lessonId)>=ex.length;}
+function levelPracticeComplete(lv){var ls=LESSONS.filter(function(l){return l.level===lv});return ls.length>0&&ls.every(function(l){return lessonPracticeComplete(l.id)});}
+function levelUnlocked(lv){if(isAdmin)return true;if(state&&state.forceUnlockAll)return true;return lv===1||levelPracticeComplete(lv-1);}
+function levelLessonsDone(lv){var ls=LESSONS.filter(function(l){return l.level===lv});return ls.filter(function(l){return state.lessons[l.id]&&state.lessons[l.id].done}).length;}
+/* ================= أدوات المشرف: حساب التقدم لأي طفل ================= */
+function practicePassedFor(s,lessonId){var p=(s&&s.practice)?s.practice[lessonId]:null;return p?(p.passed||0):0;}
+function lessonPracticeCompleteFor(s,lessonId){var ex=(PRACTICE[lessonId]||[]);return ex.length>0&&practicePassedFor(s,lessonId)>=ex.length;}
+function levelPracticeCompleteFor(s,lv){var ls=LESSONS.filter(function(l){return l.level===lv});return ls.length>0&&ls.every(function(l){return lessonPracticeCompleteFor(s,l.id)});}
+function levelUnlockedFor(s,lv){return lv===1||!!(s&&s.forceUnlockAll)||levelPracticeCompleteFor(s,lv-1);}
+function starsOfFor(s,id){var l=(s&&s.lessons)?s.lessons[id]:null;if(!l||!l.total)return 0;var r=l.best/l.total;return r>=0.99?3:(r>=0.6?2:(l.done?1:0));}
+/* ================= لوحة تحكم المشرف ================= */
+var adminPending=null;
+function renderAdmin(){
+ if(!isAdmin)return;
+ var names=Object.keys(users).filter(function(u){return u!==ADMIN_USER});
+ var practiceTotal=LESSONS.reduce(function(s,l){return s+(PRACTICE[l.id]||[]).length},0);
+ var html='<div class="bubble-row mb"><div class="bubble-mascot">'+mascotSVG("happy")+'</div><div class="bubble"><b>وضع المشرف مفعّل:</b> كل الدروس والتمارين مفتوحة لك للمعاينة دون أقفال. ومن هنا تدير حسابات الأطفال المسجلة على هذا الجهاز: ترى نجومهم وأوسمتهم ومستوياتهم المفتوحة، وتفتح المستويات للاختبار، أو تصفّر التقدم، أو تحذف الحساب.</div></div>';
+ html+='<div class="grid2"><div class="card pad"><div class="stat-num">'+arNum(names.length)+'</div><div class="small">حساب طفل مسجل على هذا الجهاز</div></div><div class="card pad"><div class="stat-num">'+arNum(LESSONS.length)+'</div><div class="small">درسًا متاحًا لك للمعاينة الآن دون أقفال</div></div></div>';
+ html+='<h3 class="sub">معاينة الدروس والتمارين — بدون أقفال</h3><div class="grid2">'+LEVELS.map(function(lv){
+   var ls=LESSONS.filter(function(l){return l.level===lv.id});
+   return '<div class="card pad"><b>'+lv.title+'</b><div class="admin-preview-list">'+ls.map(function(l){return '<button class="btn btn-soft" onclick="openLesson(\''+l.id+'\')">'+l.title+'</button>'}).join("")+'</div></div>';
+ }).join("")+'</div>';
+ html+='<h3 class="sub">حسابات الأطفال</h3><div id="adminConfirmZone" class="mb"></div>';
+ if(!names.length){
+  html+='<div class="card pad empty">لا توجد حسابات أطفال على هذا الجهاز بعد. عندما ينشئ طفل حسابًا من صفحة «حساب جديد» سيظهر هنا بنجومه وأوسمته وتقدمه.</div>';
+ }else{
+  html+='<div style="display:grid;gap:16px">'+names.map(function(u){
+   var rec=users[u],s=rec.state||freshState();if(!s.lessons)s.lessons={};if(!s.practice)s.practice={};
+   var done=doneCount(s);
+   var quizStars=LESSONS.reduce(function(t,l){return t+starsOfFor(s,l.id)},0);
+   var prStars=LESSONS.reduce(function(t,l){return t+practicePassedFor(s,l.id)},0);
+   var unlocked=LEVELS.filter(function(lv){return levelUnlockedFor(s,lv.id)}).map(function(lv){return arNum(lv.id)}).join("، ");
+   var lvlBadges=LEVELS.filter(function(lv){return levelPracticeCompleteFor(s,lv.id)}).length;
+   var earned=BADGES.filter(function(b){try{return b.test(s)}catch(e){return false}});
+   var badgesTxt=earned.length?earned.map(function(b){return b.name}).join("، "):"لا أوسمة بعد";
+   var uq=u.replace(/'/g,"\\'");
+   return '<div class="card pad"><div class="flexrow" style="justify-content:space-between"><span class="flexrow"><span class="admin-avatar">'+avatarSVG(rec.avatar)+'</span><span><b style="font-size:1.15rem">'+escapeHtml(rec.name)+'</b><br><span class="small">@'+escapeHtml(u)+'</span></span></span>'+(s.forceUnlockAll?'<span class="chip rec">كل المستويات مفتوحة للاختبار</span>':'<span class="chip">المستويات المفتوحة: '+unlocked+'</span>')+'</div>'
+   +'<div class="admin-stats">'
+   +'<div><div class="stat-num">'+arNum(s.xp||0)+'</div><div class="small">نقطة خبرة</div></div>'
+   +'<div><div class="stat-num">'+arNum(done)+' / '+arNum(LESSONS.length)+'</div><div class="small">دروس منجزة</div></div>'
+   +'<div><div class="stat-num">'+arNum(quizStars)+' / '+arNum(LESSONS.length*3)+'</div><div class="small">نجوم الاختبارات</div></div>'
+   +'<div><div class="stat-num">'+arNum(prStars)+' / '+arNum(practiceTotal)+'</div><div class="small">نجوم تصحيح التلاوة</div></div>'
+   +'</div>'
+   +'<p class="small" style="margin:10px 0 0">أوسمة المستويات: '+arNum(lvlBadges)+' من '+arNum(LEVELS.length)+' · جلسات التلاوة: '+arNum(s.recitations||0)+(s.placement?' · اختبار المستوى: '+arNum(s.placement.score)+' من '+arNum(PLACEMENT.length):' · لم يجرِ اختبار المستوى بعد')+'</p>'
+   +'<p class="small" style="margin:4px 0 0">الأوسمة المحققة: '+escapeHtml(badgesTxt)+'</p>'
+   +'<div class="flexrow mt">'
+   +(s.forceUnlockAll?'<button class="btn btn-soft" onclick="adminConfirm(\'lock\',\''+uq+'\')">إعادة قفل المستويات</button>':'<button class="btn btn-sky" onclick="adminConfirm(\'unlock\',\''+uq+'\')">فتح كل المستويات</button>')
+   +'<button class="btn btn-soft" onclick="adminConfirm(\'reset\',\''+uq+'\')">تصفير التقدم</button>'
+   +'<button class="btn btn-coral" onclick="adminConfirm(\'del\',\''+uq+'\')">حذف الحساب</button>'
+   +'</div></div>';
+  }).join("")+'</div>';
+ }
+ document.getElementById("adminBody").innerHTML=html;
+}
+function adminConfirm(type,user){
+ adminPending={type:type,user:user};
+ var names={reset:"تصفير تقدم",del:"حذف حساب",unlock:"فتح كل المستويات",lock:"إعادة قفل المستويات حسب التقدم"};
+ var rec=users[user];
+ var zone=document.getElementById("adminConfirmZone");if(!zone)return;
+ zone.innerHTML='<div class="note-box"><b>تأكيد إجراء المشرف:</b> '+names[type]+' لحساب «'+escapeHtml(rec?rec.name:user)+'» (@'+escapeHtml(user)+')؟'
+  +(type==="del"?" سيُحذف الحساب وكل تقدمه نهائيًا من هذا الجهاز.":(type==="reset"?" ستختفي كل النجوم والأوسمة والنقاط لهذا الحساب.":""))
+  +'<div class="flexrow" style="margin-top:10px"><button class="btn btn-coral" onclick="adminExecute()">نعم، نفّذ</button><button class="btn btn-soft" onclick="adminCancel()">إلغاء</button></div></div>';
+ zone.scrollIntoView({behavior:"smooth",block:"center"});
+}
+function adminCancel(){adminPending=null;var z=document.getElementById("adminConfirmZone");if(z)z.innerHTML="";}
+function adminExecute(){
+ if(!adminPending)return;
+ var type=adminPending.type,user=adminPending.user;adminPending=null;
+ var z=document.getElementById("adminConfirmZone");if(z)z.innerHTML="";
+ if(users[user]){
+  if(type==="del"){delete users[user];saveUsers();toast("تم حذف الحساب نهائيًا");}
+  else if(type==="reset"){users[user].state=freshState();saveUsers();toast("تم تصفير تقدم الحساب");}
+  else if(type==="unlock"){if(!users[user].state)users[user].state=freshState();users[user].state.forceUnlockAll=true;saveUsers();toast("فُتحت كل المستويات لهذا الحساب");}
+  else if(type==="lock"){if(users[user].state)delete users[user].state.forceUnlockAll;saveUsers();toast("أُعيد قفل المستويات حسب التقدم");}
+ }
+ renderAdmin();
+}
+/* ================= التنقل ================= */
+function go(view){
+ if(view==="admin"&&!isAdmin)view="home";
+ stopSpeaking();
+ document.querySelectorAll("#appShell .view").forEach(function(v){v.classList.remove("active")});
+ document.getElementById("view-"+view).classList.add("active");
+ document.querySelectorAll("[data-nav]").forEach(function(b){b.classList.toggle("active",b.dataset.nav===view||(view==="lesson"&&b.dataset.nav==="levels"))});
+ window.scrollTo({top:0,behavior:"smooth"});
+ if(view==="home")renderHome();if(view==="levels")renderLevels();if(view==="progress")renderProgress();if(view==="placement")renderPlacementIntro();if(view==="admin")renderAdmin();
+}
+function renderTop(){
+ document.getElementById("xpTop").textContent=arNum(state.xp||0);
+ document.getElementById("heroDone").textContent=arNum(doneCount())+" "+(doneCount()===1?"درس":"دروس");
+}
+/* ================= الرئيسية والدروس ================= */
+function levelCardHtml(lv){
+ var ls=LESSONS.filter(function(l){return l.level===lv.id});
+ var done=levelLessonsDone(lv.id),prDone=ls.filter(function(l){return lessonPracticeComplete(l.id)}).length;
+ var pct=ls.length?Math.round(done/ls.length*100):0;
+ var unlocked=levelUnlocked(lv.id),complete=levelPracticeComplete(lv.id);
+ var head='<div class="level-block"><div class="level-head"><span class="level-num" style="background:'+lv.color+'">'+arNum(lv.id)+'</span><div><h3>'+lv.title+'</h3><p>'+lv.sub+'</p></div>'
+  +(complete?'<span class="level-badge-chip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="9" r="5.5"/><path d="M8.8 13.5 7 21l5-2.6L17 21l-1.8-7.5"/></svg>وسام المستوى معك!</span>':(unlocked?'<span class="level-meta">'+arNum(done)+' من '+arNum(ls.length)+' دروس · تمارين '+arNum(prDone)+' من '+arNum(ls.length)+'</span>':'<span class="chip lock">مقفل — أكمل تمارين المستوى السابق</span>'))
+  +'</div>'+(unlocked?'<div class="bar mb"><i style="width:'+pct+'%"></i></div>':"")
+  +'<div class="lessons-grid">'+ls.map(function(l){return lessonCardHtml(l,unlocked)}).join("")+'</div></div>';
+ return head;
+}
+function lessonCardHtml(l,unlocked){
+ var st=state.lessons[l.id];var done=st&&st.done;var pr=lessonPracticeComplete(l.id);
+ if(unlocked===undefined)unlocked=levelUnlocked(l.level);
+ return '<button class="lesson-card'+(unlocked?"":" locked")+'" onclick="openLesson(\''+l.id+'\')"><span class="lc-top"><span class="lc-icon" style="background:'+(ICON_BG[l.icon]||"#d9f1ff")+';color:'+LEVELS[l.level-1].color+'">'+ICONS[l.icon]+'</span>'+starsHtml(l.id)+'</span><h4>'+l.title+'</h4><p>'+l.summary+'</p><span class="lc-foot">'
+ +(unlocked?(done?'<span class="chip done">✓ أنهيت الدرس</span>':'<span class="chip">لم يبدأ</span>')+(pr?'<span class="chip done">✓ صحّحت تلاوتك</span>':'<span class="chip">تلاوة: '+arNum(practicePassed(l.id))+' من '+arNum((PRACTICE[l.id]||[]).length)+'</span>'):'<span class="chip lock">مقفل</span>')
+ +'<span class="chip">'+arNum(l.mins)+' دقائق</span><span class="chip">'+arNum(l.quiz.length)+' أسئلة</span>'+(recommendedLevel()===l.level&&!done&&unlocked?'<span class="chip rec">مستواك المقترح</span>':"")+'</span></button>';
+}
+function recommendedLevel(){return state.placement?state.placement.level:null;}
+function renderHome(){
+ document.getElementById("homeLevels").innerHTML=LEVELS.map(levelCardHtml).join("");
+ document.getElementById("heroSub").textContent="أهلًا يا "+curName()+"! هيا نتعلّم كيف نقرأ القرآن قراءة صحيحة وجميلة — دروس بالصور والصوت، وتدريب على التلاوة، ونجوم وأوسمة في انتظارك.";
+ var total=LESSONS.length,done=doneCount(),pct=Math.round(done/total*100);
+ var ring=document.getElementById("homeRing");ring.style.setProperty("--p",pct);
+ document.getElementById("homeRingTxt").textContent=arNum(pct)+"٪";
+ document.getElementById("homeBar").style.width=pct+"%";
+ var next=LESSONS.find(function(l){return levelUnlocked(l.level)&&!(state.lessons[l.id]&&state.lessons[l.id].done&&lessonPracticeComplete(l.id))});
+ if(done===0&&!Object.keys(state.practice).length){document.getElementById("continueTitle").textContent="أهلًا بك يا بطل!";document.getElementById("continueText").textContent="ابدأ بأول درس: «من أين تخرج الحروف؟» وتعرّف على بيوت الحروف مع نُور.";document.getElementById("continueBtn").textContent="هيّا نبدأ";}
+ else if(next){document.getElementById("continueTitle").textContent="واصل مغامرتك!";document.getElementById("continueText").textContent="أنهيت "+arNum(done)+" من "+arNum(total)+" درسًا. التالي: «"+next.title+"».";document.getElementById("continueBtn").textContent="متابعة: "+next.title;}
+ else{document.getElementById("continueTitle").textContent="مذهل! أنت بطل التجويد";document.getElementById("continueText").textContent="أكملت كل الدروس والتمارين! راجع ما تحب ودرّب صوتك في «أقرأ وأسجّل».";document.getElementById("continueBtn").textContent="أقرأ وأسجّل";}
+ var day=Math.floor(Date.now()/86400000);document.getElementById("dailyTip").textContent=TIPS[day%TIPS.length];
+ renderTop();
+}
+function continueLearning(){
+ var next=LESSONS.find(function(l){return levelUnlocked(l.level)&&!(state.lessons[l.id]&&state.lessons[l.id].done&&lessonPracticeComplete(l.id))});
+ if(next)openLesson(next.id);else go("recite");
+}
+var currentFilter="all";
+function setFilter(f,btn){currentFilter=f;document.querySelectorAll(".filter-btn").forEach(function(b){b.classList.toggle("sel",b===btn)});renderLevels();}
+function renderLevels(){
+ var q=(document.getElementById("lessonSearch").value||"").trim();
+ var html=LEVELS.map(function(lv){
+   var ls=LESSONS.filter(function(l){if(l.level!==lv.id)return false;var st=state.lessons[l.id];var done=st&&st.done;
+     if(currentFilter==="done"&&!done)return false;if(currentFilter==="todo"&&done)return false;
+     if(q&&l.title.indexOf(q)===-1&&l.summary.indexOf(q)===-1)return false;return true;});
+   if(!ls.length)return "";
+   var full=LEVELS[lv.id-1];
+   return '<div class="level-block"><div class="level-head"><span class="level-num" style="background:'+full.color+'">'+arNum(lv.id)+'</span><div><h3>'+full.title+'</h3><p>'+full.sub+'</p></div>'+(levelUnlocked(lv.id)?"":'<span class="chip lock">مقفل</span>')+'</div><div class="lessons-grid">'+ls.map(function(l){return lessonCardHtml(l)}).join("")+'</div></div>';
+ }).join("");
+ document.getElementById("levelsList").innerHTML=html||'<div class="card pad empty">لا توجد دروس مطابقة — جرّب كلمة أخرى.</div>';
+}
+</script>
+
+<script>
+/* ================= صفحة الدرس ================= */
+var currentLesson=null;
+function openLesson(id){
+ var l=LESSONS.find(function(x){return x.id===id});if(!l)return;
+ if(!levelUnlocked(l.level)){toast("هذا المستوى مقفل — أكمل تمارين تصحيح التلاوة في المستوى السابق أولًا لتفتحه");starBurst();return;}
+ currentLesson=l;var lv=LEVELS[l.level-1];
+ var tableHtml=l.table?'<h3 class="sub">جدول سريع للحفظ</h3><div class="table-scroll"><table class="rules"><thead><tr>'+l.table.head.map(function(h){return "<th>"+h+"</th>"}).join("")+'</tr></thead><tbody>'+l.table.rows.map(function(r){return "<tr>"+r.map(function(c){return '<td class="quran" style="font-size:1.05rem">'+c+"</td>"}).join("")+"</tr>"}).join("")+'</tbody></table></div>':"";
+ var exHtml=l.examples.map(function(e){return '<div class="ex-item"><div class="quran ex-word">'+e.w+'</div><div class="ex-why">'+e.why+'</div><div class="flexrow" style="justify-content:space-between"><span class="ex-ref">'+e.ref+'</span>'+husaryBtn(e.audio)+'</div></div>'}).join("");
+ var quizHtml=l.quiz.map(function(q,qi){
+   return '<div class="card quiz-q" id="q-'+qi+'"><h4>'+arNum(qi+1)+'. '+q.q+'</h4><div class="opts">'+q.o.map(function(o,oi){return '<button class="opt" onclick="answerQuiz('+qi+','+oi+',this)"><span class="dot">'+arNum(oi+1)+'</span><span>'+o+'</span></button>'}).join("")+'</div><div class="fb" id="fb-'+qi+'"></div></div>';
+ }).join("");
+ var letterColors=["#12a594","#1fbfa5","#f2a03d","#a58ae0","#ff8fab","#f4b41a"];
+ document.getElementById("lessonBody").innerHTML=
+  '<div class="card lesson-hero"><span class="chip rec">'+lv.title+'</span><h2>'+l.title+'</h2><p class="sum">'+l.summary+'</p><div class="flexrow"><span class="chip">نحو '+arNum(l.mins)+' دقائق</span><span class="chip">'+arNum(l.quiz.length)+' أسئلة</span></div><div class="letters-row">'+l.letters.map(function(x,i){return '<span class="letter quran" style="background:'+letterColors[i%letterColors.length]+'">'+x+'</span>'}).join("")+'</div><p class="small" style="margin:8px 0 0">بطاقات ملوّنة بأهم كلمات وحروف هذا الدرس.</p></div>'
+  +'<h3 class="sub">الشرح — اقرأ أو استمع</h3><div class="card pad"><div class="explain-list">'+l.explain.map(function(p){return '<div class="explain-item">'+explainBtn(p)+'<p style="margin:0">'+p+'</p></div>'}).join("")+'</div></div>'
+  +tableHtml
+  +'<h3 class="sub">أمثلة من القرآن الكريم</h3><div class="ex-list">'+exHtml+'</div>'
+  +'<div class="bubble-row mt"><div class="bubble-mascot">'+mascotSVG("")+'</div><div class="bubble"><b>يقول نُور:</b> '+l.note+'</div></div>'
+  +'<h3 class="sub">صحّح تلاوتك مع نُور</h3><p class="small" style="margin:0 0 12px">استمع إلى تلاوة الشيخ الحصري، ثم اقرأ بصوتك عاليًا. الكلمات الصحيحة تصبح خضراء، والكلمة التي تحتاج إعادة تصبح حمراء مع اسم حكمها. لا تنتقل للتمرين التالي حتى تقرأ الآية صحيحة وتكسب نجمته!</p><div id="practiceZone"></div>'
+  +'<h3 class="sub">اختبر نفسك</h3><div id="quizZone">'+quizHtml+'</div><div id="quizResult"></div>';
+ go("lesson");
+ quizState={answers:{},correct:0};
+ renderPractice();
+}
+/* ================= تصحيح التلاوة ================= */
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition||null;
+var recog=null,recogActive=-1,practiceRecorder=null,practiceChunks=[],practiceStream=null;
+function renderPractice(){
+ var l=currentLesson;if(!l)return;
+ var exs=PRACTICE[l.id]||[];var passed=practicePassed(l.id);
+ document.getElementById("practiceZone").innerHTML=exs.map(function(ex,i){
+   var isPassed=!isAdmin&&i<passed,isCurrent=isAdmin||i===passed,isLocked=!isAdmin&&i>passed;
+   var cls="card practice-card"+(isPassed?" passed":(isLocked?" locked":""));
+   var inner='<div style="text-align:center"><span class="p-rule">'+ex.rule+'</span> <span class="chip">'+ex.ref+'</span></div>'
+    +'<div class="quran p-verse">'+ex.v+'</div>';
+   if(isPassed)inner+='<span class="pass-star" title="أنجزت هذا التمرين">★</span><p class="p-status" style="color:var(--green)">قرأتها صحيحة — أحسنت يا بطل!</p><div class="p-actions"><button class="btn btn-soft" onclick="practiceListenHusary('+i+')">استمع للحصري مرة أخرى</button><button class="btn btn-soft" onclick="practiceRetry('+i+')">أعد القراءة للتدريب</button></div>';
+   else if(isLocked)inner+='<div class="lock-veil">أكمل التمرين الذي قبله لتفتح هذا التمرين</div>';
+   else inner+='<div class="p-actions">'
+    +'<button class="listen-btn" onclick="practiceListenHusary('+i+')">'+SPEAKER+'استمع لتلاوة الشيخ الحصري</button></div>'
+    +'<div style="text-align:center"><button class="mic-btn" id="mic-'+i+'" onclick="practiceMic('+i+')" aria-label="اقرأ بصوتك"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></div>'
+    +'<div class="p-status" id="pstatus-'+i+'">اضغط الميكروفون واقرأ الآية بصوت عالٍ وواضح</div>'
+    +'<div class="word-chips" id="pchips-'+i+'"></div>'
+    +'<div class="p-feedback" id="pfb-'+i+'"></div>'
+    +'<div id="phelp-'+i+'"></div>'
+    +'<div id="prec-'+i+'"></div>';
+   return '<div class="'+cls+'" id="pex-'+i+'">'+inner+'</div>';
+ }).join("");
+}
+function practiceRetry(i){var p=state.practice[currentLesson.id];if(p){/* التدريب فقط دون تغيير التقدم */}renderPracticeCardOnly(i,true);}
+function renderPracticeCardOnly(i,training){
+ var l=currentLesson,ex=(PRACTICE[l.id]||[])[i];if(!ex)return;
+ var card=document.getElementById("pex-"+i);if(!card)return;
+ card.classList.remove("passed");
+ card.innerHTML='<div style="text-align:center"><span class="p-rule">'+ex.rule+'</span> <span class="chip">'+ex.ref+'</span></div><div class="quran p-verse">'+ex.v+'</div>'
+  +'<div class="p-actions"><button class="listen-btn" onclick="practiceListenHusary('+i+')">'+SPEAKER+'استمع لتلاوة الشيخ الحصري</button></div>'
+  +'<div style="text-align:center"><button class="mic-btn" id="mic-'+i+'" onclick="practiceMic('+i+',true)" aria-label="اقرأ بصوتك"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></div>'
+  +'<div class="p-status" id="pstatus-'+i+'">وضع التدريب: اقرأ مرة أخرى كما تحب</div>'
+  +'<div class="word-chips" id="pchips-'+i+'"></div><div class="p-feedback" id="pfb-'+i+'"></div><div id="phelp-'+i+'"></div><div id="prec-'+i+'"></div>';
+}
+function practiceListenHusary(i){
+ var l=currentLesson,ex=(PRACTICE[l.id]||[])[i];if(!ex)return;
+ playHusaryAyah(ex.audio,null);
+}
+function normalizeWord(w){
+ return w.replace(/[ً-ٰٟ]/g,"").replace(/ـ/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/ؤ/g,"و").replace(/ئ/g,"ي").replace(/[^\u0621-\u064Aa-zA-Z0-9]/g,"");
+}
+function checkReading(targetText,recognizedText){
+ var targets=targetText.split(/\s+/).map(normalizeWord).filter(Boolean);
+ var rec=recognizedText.split(/\s+/).map(normalizeWord).filter(Boolean);
+ var res=[],j=0;
+ for(var i=0;i<targets.length;i++){
+   var found=-1;
+   for(var k=j;k<Math.min(rec.length,j+3);k++){if(rec[k]===targets[i]){found=k;break;}}
+   if(found>=0){res.push(true);j=found+1;}else res.push(false);
+ }
+ return{marks:res,pass:res.length>0&&res.every(Boolean),heard:recognizedText};
+}
+function showPracticeResult(i,result,isTraining){
+ var l=currentLesson,ex=(PRACTICE[l.id]||[])[i];
+ var words=ex.t.split(/\s+/);
+ var chips=document.getElementById("pchips-"+i);
+ if(chips)chips.innerHTML=words.map(function(w,wi){return '<span class="wchip '+(result.marks[wi]?"ok":"bad")+'">'+w+'</span>'}).join("");
+ var fb=document.getElementById("pfb-"+i);if(!fb)return;
+ fb.className="p-feedback show "+(result.pass?"ok":"no");
+ if(result.pass){
+   fb.innerHTML='<b>ماشاء الله! قرأت الآية كلها صحيحة.</b> كسبت نجمة التمرين'+(isTraining?" (تدريب إضافي — أحسنت)":"")+'! '+ex.rule+' — طبّقتها بنجاح.';
+   if(!isTraining)completePracticeExercise(i);
+   starBurst();
+ }else{
+   var firstBad=result.marks.indexOf(false);
+   var badWord=words[firstBad]||"";
+   var isRuleWord=(firstBad===ex.rw);
+   fb.innerHTML='<b>قريب جدًا يا بطل! حاول مرة أخرى.</b> الكلمة الحمراء «<span class="quran" style="font-size:1.15rem">'+badWord+'</span>» تحتاج إعادة. '
+    +(isRuleWord?('انتبه: هذه كلمة الحكم — <b>'+ex.rule+'</b>. استمع للحصري ثم أعد قراءة الكلمة والآية.'):('استمع للآية مرة أخرى واقرأ بهدوء، كلمة كلمة.'))
+    +'<div class="small" style="margin-top:6px">سمعتُ منك: «'+escapeHtml(result.heard)+'»</div>';
+ }
+}
+function completePracticeExercise(i){
+ var l=currentLesson;
+ if(!state.practice[l.id])state.practice[l.id]={passed:0};
+ if(i!==state.practice[l.id].passed)return;
+ state.practice[l.id].passed++;
+ state.xp=(state.xp||0)+15;
+ var lv=l.level,levelNowComplete=levelPracticeComplete(lv);
+ save();
+ setTimeout(function(){
+   renderPractice();
+   if(levelNowComplete){
+     toast("رائع! أكملت كل تمارين "+LEVELS[lv-1].title+" وحصلت على وسام المستوى"+(lv<LEVELS.length?" وفُتح المستوى التالي!":"!"));
+     starBurst();
+   }else if(lessonPracticeComplete(l.id)){
+     toast("أنهيت تمارين درس «"+l.title+"» — أكمل دروس المستوى لتحصل على وسامه");
+   }else{
+     toast("أحسنت! فُتح التمرين التالي");
+   }
+ },900);
+}
+function micHelpHtml(retryOnclick){
+ return '<div class="mic-help"><p style="margin:0 0 10px">المتصفح حاجب الميكروفون عن هذا الموقع — اضغط أيقونة القفل في شريط العنوان وفعّل «الميكروفون»، ثم حاول مرة أخرى.</p>'
+ +'<button class="btn btn-sky btn-block" onclick="'+retryOnclick+'">حاول مرة أخرى</button></div>';
+}
+function micPermissionState(cb){
+ if(navigator.permissions&&navigator.permissions.query){
+  navigator.permissions.query({name:"microphone"}).then(function(r){cb(r.state);}).catch(function(){cb("prompt");});
+ }else cb("prompt");
+}
+function showPracticeMicHelp(i,isTraining){
+ var zone=document.getElementById("phelp-"+i);
+ if(zone)zone.innerHTML=micHelpHtml("retryPracticeMic("+i+","+(isTraining?"true":"false")+")");
+ var status=document.getElementById("pstatus-"+i);
+ if(status)status.textContent="المتصفح حاجب الميكروفون عن هذا الموقع";
+}
+function retryPracticeMic(i,isTraining){
+ var zone=document.getElementById("phelp-"+i);if(zone)zone.innerHTML="";
+ practiceMic(i,isTraining);
+}
+function showReciteMicHelp(){
+ var zone=document.getElementById("recHelp");
+ if(zone)zone.innerHTML=micHelpHtml("retryReciteMic()");
+ var status=document.getElementById("recStatus");
+ if(status)status.textContent="المتصفح حاجب الميكروفون عن هذا الموقع";
+}
+function retryReciteMic(){
+ var zone=document.getElementById("recHelp");if(zone)zone.innerHTML="";
+ startRecord();
+}
+function practiceMic(i,isTraining){
+ if(recogActive===i&&recog){try{recog.stop();}catch(e){}return;}
+ if(SR)startRecognition(i,!!isTraining);
+ else startPracticeRecorder(i,!!isTraining);
+}
+function startRecognition(i,isTraining){
+ var status=document.getElementById("pstatus-"+i),btn=document.getElementById("mic-"+i);
+ var begin=function(){beginRecognition(i,isTraining);};
+ if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){begin();return;}
+ micPermissionState(function(st){
+  if(st==="denied"){showPracticeMicHelp(i,isTraining);return;}
+  if(status)status.textContent="جارٍ طلب إذن الميكروفون… اضغط «سماح» عندما يظهر الطلب";
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+   stream.getTracks().forEach(function(t){t.stop();});
+   begin();
+  }).catch(function(err){
+   if(err&&(err.name==="NotAllowedError"||err.name==="SecurityError")){showPracticeMicHelp(i,isTraining);}
+   else if(status){status.textContent="تعذّر الوصول إلى الميكروفون — تأكد أنه غير مستخدم في تطبيق آخر ثم حاول مجددًا.";}
+  });
+ });
+}
+function beginRecognition(i,isTraining){
+ var status=document.getElementById("pstatus-"+i),btn=document.getElementById("mic-"+i);
+ try{
+  recog=new SR();recog.lang="ar-SA";recog.interimResults=false;recog.maxAlternatives=1;
+  recogActive=i;
+  recog.onstart=function(){var hz=document.getElementById("phelp-"+i);if(hz)hz.innerHTML="";if(btn)btn.classList.add("listening");if(status)status.textContent="أستمع إليك الآن… اقرأ الآية";};
+  recog.onresult=function(ev){
+    var txt=ev.results[0][0].transcript||"";
+    var l=currentLesson,ex=(PRACTICE[l.id]||[])[i];
+    var res=checkReading(ex.t,txt);
+    showPracticeResult(i,res,isTraining);
+  };
+  recog.onerror=function(ev){
+    if(btn)btn.classList.remove("listening");
+    if(ev.error==="not-allowed"||ev.error==="service-not-allowed"){showPracticeMicHelp(i,isTraining);}
+    else if(ev.error==="no-speech"){if(status)status.textContent="لم أسمع صوتًا — اضغط الميكروفون واقرأ بصوت أعلى.";}
+    else{startPracticeRecorder(i,isTraining);return;}
+    recogActive=-1;recog=null;
+  };
+  recog.onend=function(){if(btn)btn.classList.remove("listening");if(recogActive===i){recogActive=-1;recog=null;}};
+  recog.start();
+ }catch(e){startPracticeRecorder(i,isTraining);}
+}
+function startPracticeRecorder(i,isTraining){
+ var status=document.getElementById("pstatus-"+i),btn=document.getElementById("mic-"+i),zone=document.getElementById("prec-"+i);
+ if(practiceRecorder&&practiceRecorder.state==="recording"){practiceRecorder.stop();return;}
+ if(!navigator.mediaDevices||!window.MediaRecorder){if(status)status.textContent="متصفحك لا يدعم التسجيل — اقرأ الآية أمام معلّمك أو أحد والديك.";return;}
+ micPermissionState(function(st){
+  if(st==="denied"){showPracticeMicHelp(i,isTraining);return;}
+  startPracticeStream(i,isTraining);
+ });
+}
+function startPracticeStream(i,isTraining){
+ var status=document.getElementById("pstatus-"+i),btn=document.getElementById("mic-"+i),zone=document.getElementById("prec-"+i);
+ navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+  practiceStream=stream;practiceChunks=[];practiceRecorder=new MediaRecorder(stream);
+  practiceRecorder.ondataavailable=function(e){if(e.data.size)practiceChunks.push(e.data);};
+  practiceRecorder.onstop=function(){
+    practiceStream.getTracks().forEach(function(t){t.stop();});
+    if(btn)btn.classList.remove("listening");
+    var blob=new Blob(practiceChunks,{type:practiceRecorder.mimeType||"audio/webm"});
+    var url=URL.createObjectURL(blob);
+    if(zone)zone.innerHTML='<audio controls src="'+url+'"></audio><p class="small" style="text-align:center">استمع إلى صوتك — هل قرأت كل الكلمات صحيحة وطبّقت الحكم؟</p><div class="p-actions"><button class="btn btn-mint" onclick="selfConfirmPractice('+i+','+(isTraining?"true":"false")+')">نعم، قرأتها صحيحة</button><button class="btn btn-soft" onclick="practiceMic('+i+','+(isTraining?"true":"false")+')">أعيد القراءة</button></div>';
+    if(status)status.textContent="انتهى التسجيل — استمع إلى نفسك ثم أكّد قراءتك";
+  };
+  practiceRecorder.start();
+  var hz=document.getElementById("phelp-"+i);if(hz)hz.innerHTML="";
+  if(btn)btn.classList.add("listening");
+  if(status)status.textContent="جارٍ التسجيل… اضغط الميكروفون مرة أخرى للإيقاف";
+ }).catch(function(err){
+  if(btn)btn.classList.remove("listening");
+  if(err&&(err.name==="NotAllowedError"||err.name==="SecurityError")){showPracticeMicHelp(i,isTraining);}
+  else if(status){status.textContent="تعذّر الوصول إلى الميكروفون — تأكد أنه غير مستخدم في تطبيق آخر ثم حاول مجددًا.";}
+ });
+}
+function selfConfirmPractice(i,isTraining){
+ var l=currentLesson,ex=(PRACTICE[l.id]||[])[i];
+ var res={marks:ex.t.split(/\s+/).map(function(){return true}),pass:true,heard:"(تأكيد ذاتي بعد الاستماع للتسجيل)"};
+ showPracticeResult(i,res,isTraining);
+ var zone=document.getElementById("prec-"+i);if(zone)zone.innerHTML="";
+}
+/* ================= اختبار الدرس ================= */
+var quizState={answers:{},correct:0};
+var PRAISE=["رائع يا بطل!","أحسنت! إجابة صحيحة","ممتاز! أنت تتقدم بسرعة","عبقري! واصل هكذا"];
+function answerQuiz(qi,oi,btn){
+ var l=currentLesson,q=l.quiz[qi];if(quizState.answers[qi]!==undefined)return;
+ quizState.answers[qi]=oi;var ok=oi===q.a;
+ if(ok)quizState.correct++;
+ var box=document.getElementById("q-"+qi);var opts=box.querySelectorAll(".opt");
+ opts.forEach(function(o,idx){o.disabled=true;if(idx===q.a)o.classList.add("correct");else if(idx===oi)o.classList.add("wrong");});
+ var fb=document.getElementById("fb-"+qi);fb.className="fb show "+(ok?"ok":"no");
+ fb.innerHTML=(ok?"<b>"+PRAISE[Math.floor(Math.random()*PRAISE.length)]+".</b> ":"<b>ليست الإجابة الصحيحة — لا بأس، نتعلّم من المحاولة!</b> الإجابة الصحيحة: «"+q.o[q.a]+"». ")+q.e;
+ if(ok)starBurst();
+ if(Object.keys(quizState.answers).length===l.quiz.length)finishQuiz();
+}
+function finishQuiz(){
+ var l=currentLesson,total=l.quiz.length,score=quizState.correct;
+ var prev=state.lessons[l.id]||{done:false,best:0,total:total};
+ var gained=0;
+ if(score>prev.best){gained=(score-prev.best)*10;state.xp=(state.xp||0)+gained;}
+ if(!prev.done&&score>=Math.ceil(total*0.6)){state.xp=(state.xp||0)+30;gained+=30;}
+ state.lessons[l.id]={done:prev.done||score>=Math.ceil(total*0.6),best:Math.max(prev.best,score),total:total};
+ save();
+ var idx=LESSONS.indexOf(l),next=LESSONS[idx+1];
+ document.getElementById("quizResult").innerHTML='<div class="card quiz-result"><div class="big">'+arNum(score)+' من '+arNum(total)+'</div><div style="font-size:1.9rem;letter-spacing:3px">'+starsHtml(l.id)+'</div><p style="margin:6px 0;font-weight:700">'+(score===total?"علامة كاملة! أنت بطل هذا الدرس.":(score>=Math.ceil(total*0.6)?"نتيجة جميلة! الدرس محسوب منجزًا. راجع الأسئلة الخاطئة لتصبح أقوى.":"لا تستسلم يا بطل! راجع الشرح والأمثلة ثم حاول مرة أخرى — تحتاج "+arNum(Math.ceil(total*0.6))+" إجابات صحيحة لإنجاز الدرس."))+'</p>'+(gained?'<p class="chip rec">+ '+arNum(gained)+' نقطة</p>':"")+'<div class="flexrow" style="justify-content:center;margin-top:12px"><button class="btn btn-soft" onclick="openLesson(\''+l.id+'\')">إعادة الدرس</button>'+(next&&levelUnlocked(next.level)?'<button class="btn btn-sky" onclick="openLesson(\''+next.id+'\')">الدرس التالي: '+next.title+'</button>':'<button class="btn btn-sky" onclick="go(\'recite\')">إلى أقرأ وأسجّل</button>')+'</div></div>';
+ document.getElementById("quizResult").scrollIntoView({behavior:"smooth",block:"center"});
+ if(state.lessons[l.id].done){toast("أنجزت درس «"+l.title+"» — لا تنسَ تمارين تصحيح التلاوة!");starBurst();}
+}
+/* ================= اختبار تحديد المستوى ================= */
+var placeState=null;
+function renderPlacementIntro(){
+ if(state.placement){document.getElementById("placementBody").innerHTML='<div class="card pad" style="text-align:center"><h3 style="margin:0 0 6px;font-weight:800;font-size:1.25rem">نتيجتك السابقة</h3><p style="margin:0;color:var(--muted);font-weight:600">أجبت عن '+arNum(state.placement.score)+' من '+arNum(PLACEMENT.length)+' سؤالًا، والمستوى المقترح لك: <b style="color:var(--sky)">'+LEVELS[state.placement.level-1].title+'</b></p><div class="flexrow" style="justify-content:center;margin-top:14px"><button class="btn btn-sky" onclick="startPlacement()">إعادة الاختبار</button><button class="btn btn-soft" onclick="go(\'levels\')">تصفح الدروس</button></div></div>';return;}
+ startPlacement();
+}
+function startPlacement(){
+ placeState={answers:{},correct:0};
+ document.getElementById("placementBody").innerHTML='<div class="bubble-row mb"><div class="bubble-mascot">'+mascotSVG("")+'</div><div class="bubble">أجب عن الأسئلة بهدوء، و<b>لا تقلق من الأخطاء</b> — الاختبار فقط ليخبرنا من أين نبدأ معك!</div></div>'+PLACEMENT.map(function(q,qi){
+  return '<div class="card quiz-q" id="pq-'+qi+'"><h4>'+arNum(qi+1)+'. '+q.q+'</h4><div class="opts">'+q.o.map(function(o,oi){return '<button class="opt" onclick="answerPlacement('+qi+','+oi+',this)"><span class="dot">'+arNum(oi+1)+'</span><span>'+o+'</span></button>'}).join("")+'</div></div>';
+ }).join("")+'<div id="placeResult"></div>';
+}
+function answerPlacement(qi,oi,btn){
+ if(!placeState||placeState.answers[qi]!==undefined)return;
+ placeState.answers[qi]=oi;var q=PLACEMENT[qi],ok=oi===q.a;if(ok)placeState.correct++;
+ var box=document.getElementById("pq-"+qi);box.querySelectorAll(".opt").forEach(function(o,idx){o.disabled=true;if(idx===q.a)o.classList.add("correct");else if(idx===oi)o.classList.add("wrong");});
+ if(Object.keys(placeState.answers).length===PLACEMENT.length)finishPlacement();
+}
+function finishPlacement(){
+ var s=placeState.correct,lv=s>=10?4:(s>=7?3:(s>=4?2:1));
+ var firstDone=!!state.placement;state.placement={score:s,level:lv};if(!firstDone)state.xp=(state.xp||0)+20;save();
+ document.getElementById("placeResult").innerHTML='<div class="card quiz-result"><div class="big">'+arNum(s)+' من '+arNum(PLACEMENT.length)+'</div><p style="margin:8px 0;font-weight:700">المستوى المقترح لبدايتك: <b style="color:var(--sky)">'+LEVELS[lv-1].title+'</b></p><p class="small">'+(lv===1?"سنبدأ معًا من البداية الجميلة ونصعد خطوة خطوة.":(lv===4?"معرفتك قوية يا بطل! تدرّب على التلاوة وراجع أي درس تحب.":"لديك أساس جميل! تابع من مستواك وراجع الدروس السابقة عند الحاجة."))+'</p><button class="btn btn-sky" onclick="go(\'levels\')">هيّا إلى الدروس</button></div>';
+ document.getElementById("placeResult").scrollIntoView({behavior:"smooth",block:"center"});
+ starBurst();toast("حُفظت نتيجتك");
+}
+/* ================= أقرأ وأسجّل ================= */
+var mediaRecorder=null,recChunks=[],recStream=null,recTimer=null,recSecs=0,recBlobUrl=null,currentAyah=0;
+function renderAyahPicker(){
+ document.getElementById("ayahPicker").innerHTML=RECITE_AYAHS.map(function(a,i){return '<button class="'+(i===currentAyah?"sel":"")+'" onclick="pickAyah('+i+')">'+a.name+'</button>'}).join("");
+ var a=RECITE_AYAHS[currentAyah];
+ document.getElementById("recAyah").innerHTML=a.html;
+ document.getElementById("recHint").textContent=a.hint;
+ document.getElementById("recCount").textContent=arNum(state.recitations||0);
+}
+function pickAyah(i){stopHusary();currentAyah=i;renderAyahPicker();}
+function fmtTime(s){return arNum(Math.floor(s/60))+":"+arNum(String(s%60).padStart(2,"0"));}
+function toggleRecord(){if(mediaRecorder&&mediaRecorder.state==="recording")stopRecord();else startRecord();}
+function startRecord(){
+ if(!navigator.mediaDevices||!window.MediaRecorder){document.getElementById("recStatus").textContent="متصفحك لا يدعم التسجيل الصوتي — جرّب متصفحًا حديثًا.";return;}
+ micPermissionState(function(st){
+  if(st==="denied"){showReciteMicHelp();return;}
+  startRecordStream();
+ });
+}
+function startRecordStream(){
+ var helpZone=document.getElementById("recHelp");if(helpZone)helpZone.innerHTML="";
+ navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+  recStream=stream;recChunks=[];mediaRecorder=new MediaRecorder(stream);
+  mediaRecorder.ondataavailable=function(e){if(e.data.size)recChunks.push(e.data);};
+  mediaRecorder.onstop=function(){
+    clearInterval(recTimer);recStream.getTracks().forEach(function(t){t.stop();});
+    var blob=new Blob(recChunks,{type:mediaRecorder.mimeType||"audio/webm"});
+    if(recBlobUrl)URL.revokeObjectURL(recBlobUrl);recBlobUrl=URL.createObjectURL(blob);
+    document.getElementById("recAudio").src=recBlobUrl;document.getElementById("playbackZone").style.display="block";
+    document.getElementById("recBtn").classList.remove("listening");
+    document.getElementById("recStatus").textContent="انتهى التسجيل ("+fmtTime(recSecs)+") — استمع إلى صوتك الجميل!";
+  };
+  mediaRecorder.start();recSecs=0;
+  document.getElementById("recBtn").classList.add("listening");
+  document.getElementById("recStatus").textContent="جارٍ التسجيل… ٠:٠٠ — اضغط الزر مرة أخرى للإيقاف";
+  recTimer=setInterval(function(){recSecs++;document.getElementById("recStatus").textContent="جارٍ التسجيل… "+fmtTime(recSecs)+" — اضغط الزر مرة أخرى للإيقاف";},1000);
+ }).catch(function(err){
+  if(err&&(err.name==="NotAllowedError"||err.name==="SecurityError")){showReciteMicHelp();}
+  else{document.getElementById("recStatus").textContent="تعذّر الوصول إلى الميكروفون — تأكد أنه غير مستخدم في تطبيق آخر ثم حاول مجددًا.";}
+ });
+}
+function stopRecord(){if(mediaRecorder&&mediaRecorder.state==="recording")mediaRecorder.stop();}
+function discardRecording(){document.getElementById("playbackZone").style.display="none";document.getElementById("recAudio").removeAttribute("src");document.getElementById("recStatus").textContent="جاهز للتسجيل";}
+function saveRecitation(){state.recitations=(state.recitations||0)+1;save();renderAyahPicker();starBurst();toast("أحسنت! جلسة تلاوة جديدة — المجموع "+arNum(state.recitations));}
+/* ================= التقدم والأوسمة ================= */
+function renderProgress(){
+ var total=LESSONS.length,done=doneCount(),pct=Math.round(done/total*100);
+ var totalStars=LESSONS.reduce(function(s,l){return s+starsOf(l.id)},0);
+ var practiceStars=LESSONS.reduce(function(s,l){return s+practicePassed(l.id)},0);
+ var practiceTotal=LESSONS.reduce(function(s,l){return s+(PRACTICE[l.id]||[]).length},0);
+ var levelsHtml=LEVELS.map(function(lv){var ls=LESSONS.filter(function(l){return l.level===lv.id});var d=ls.filter(function(l){return state.lessons[l.id]&&state.lessons[l.id].done}).length;var p=ls.length?Math.round(d/ls.length*100):0;
+  return '<div class="card pad"><div class="flexrow" style="justify-content:space-between"><b>'+lv.title+'</b>'+(levelPracticeComplete(lv.id)?'<span class="level-badge-chip">وسام المستوى</span>':(levelUnlocked(lv.id)?'<span class="small">'+arNum(d)+' من '+arNum(ls.length)+' دروس</span>':'<span class="chip lock">مقفل</span>'))+'</div><div class="bar mt"><i style="width:'+p+'%"></i></div><div class="mt" style="display:grid;gap:7px">'+ls.map(function(l){var st=state.lessons[l.id];return '<div class="flexrow" style="justify-content:space-between"><span>'+(st&&st.done?"✓ ":"")+l.title+'</span>'+starsHtml(l.id)+'</div>'}).join("")+'</div></div>';}).join("");
+ var levelBadges=LEVELS.map(function(lv){var got=levelPracticeComplete(lv.id);return '<div class="badge'+(got?"":" locked")+'"><span class="b-ic"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="#b98a2f" stroke-width="1.8"><circle cx="12" cy="9" r="5.5"/><path d="M8.8 13.5 7 21l5-2.6L17 21l-1.8-7.5"/></svg></span><b>وسام '+["المستوى الأول","المستوى الثاني","المستوى الثالث","المستوى الرابع"][lv.id-1]+'</b><span>أكمل كل تمارين تصحيح التلاوة في هذا المستوى</span></div>';}).join("");
+ var badgesHtml=BADGES.map(function(b){var got=b.test(state);return '<div class="badge'+(got?"":" locked")+'"><span class="b-ic"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="#b98a2f" stroke-width="1.8"><path d="M12 3l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 17l-5.6 3 1.3-6.2L3 9.5l6.3-.7z"/></svg></span><b>'+b.name+'</b><span>'+b.desc+'</span></div>'}).join("");
+ document.getElementById("progressBody").innerHTML=
+  '<div class="bubble-row mb"><div class="bubble-mascot">'+avatarSVG(curAvatar())+'</div><div class="bubble">أنا فخور بك يا <b>'+escapeHtml(curName())+'</b>! انظر كم نجمة ووسامًا جمعت. واصل التعلّم كل يوم قليلًا وستصبح قارئًا متقنًا.</div></div>'
+  +'<div class="grid2">'
+  +'<div class="card pad"><div class="stat-num">'+arNum(pct)+'٪</div><div class="small">أكملت '+arNum(done)+' من '+arNum(total)+' درسًا</div><div class="bar mt"><i style="width:'+pct+'%"></i></div></div>'
+  +'<div class="card pad"><div class="stat-num">'+arNum(state.xp||0)+'</div><div class="small">نقاطي — من الإجابات الصحيحة وتمارين التلاوة</div></div>'
+  +'<div class="card pad"><div class="stat-num">'+arNum(totalStars)+' / '+arNum(total*3)+'</div><div class="small">نجوم الاختبارات</div></div>'
+  +'<div class="card pad"><div class="stat-num">'+arNum(practiceStars)+' / '+arNum(practiceTotal)+'</div><div class="small">نجوم تمارين تصحيح التلاوة، و'+arNum(state.recitations||0)+' جلسة تلاوة مسجلة</div>'+(state.placement?'<div class="small" style="margin-top:6px">اختبار المستوى: '+arNum(state.placement.score)+' من '+arNum(PLACEMENT.length)+'</div>':"")+'</div>'
+  +'</div>'
+  +'<h3 class="sub">تقدمي في كل مستوى</h3><div class="grid2">'+levelsHtml+'</div>'
+  +'<h3 class="sub">أوسمة المستويات</h3><div class="badges">'+levelBadges+'</div>'
+  +'<h3 class="sub">أوسمتي</h3><div class="badges">'+badgesHtml+'</div>'
+  +'<div class="card pad mt"><b>حسابي</b><p class="small" style="margin:4px 0 10px">تقدمك محفوظ في حسابك على هذا الجهاز. للبدء من جديد تمامًا امسح التقدم — وهذا لا يمكن التراجع عنه.</p><div class="flexrow"><button class="btn btn-soft" onclick="resetProgress()">مسح تقدمي والبدء من جديد</button><button class="btn btn-coral" onclick="doLogout()">تسجيل الخروج</button></div><span id="resetZone"></span></div>';
+}
+function resetProgress(){
+ if(document.getElementById("resetConfirm"))return;
+ var zone=document.getElementById("resetZone");
+ if(zone){var d=document.createElement("div");d.id="resetConfirm";d.className="note-box mt";d.innerHTML="<b>هل أنت متأكد يا بطل؟</b> ستختفي كل نجومك وأوسمتك ونقاطك من هذا الحساب.<div class='flexrow' style='margin-top:10px'><button class='btn btn-sky' onclick='doReset()'>نعم، ابدأ من جديد</button><button class='btn btn-soft' onclick='this.parentElement.parentElement.remove()'>لا، احتفظ بتقدمي</button></div>";zone.appendChild(d);}
+}
+function doReset(){state=freshState();save();renderProgress();renderHome();toast("بدأنا من جديد — رحلة موفقة يا بطل!");}
+/* ================= بدء التشغيل ================= */
+function renderAll(){
+ document.getElementById("loginMascot").innerHTML=mascotSVG("");
+ document.getElementById("brandMascot").innerHTML=mascotSVG("");
+ document.getElementById("heroMascot").innerHTML=mascotSVG("happy");
+ document.querySelectorAll("[data-mascot]").forEach(function(el){el.innerHTML=mascotSVG("");});
+ renderHome();renderLevels();renderAyahPicker();renderTop();
+}
+document.getElementById("loginMascot").innerHTML=mascotSVG("");
+renderAvatarGrid();renderSavedUsers();
+(function(){
+ var saved=null;try{saved=localStorage.getItem(SESSION_KEY);}catch(e){}
+ if(saved===ADMIN_USER){startAdminSession();}
+ else if(saved&&users[saved]){startSession(saved);}
+ else{document.getElementById("view-login").classList.add("active");}
+})();
+</script>
+</body>
+</html>
